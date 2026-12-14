@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { BackToTop, ScrollProgress } from "@/components/fx/effects";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -25,9 +26,11 @@ function ScrollToTop() {
 function PublicLayout() {
   return (
     <>
+      <ScrollProgress />
       <Header />
       <main id="conteudo"><Outlet /></main>
       <Footer />
+      <BackToTop />
       <WhatsAppFloat />
     </>
   );

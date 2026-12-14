@@ -30,6 +30,31 @@
     background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
     background-size: 56px 56px;
   }
+  /* Brilho que segue o ponteiro (usa --mx/--my) */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(22,143,229,.16), transparent 45%);
+  }
+  .spotlight:hover::after { opacity: 1; }
+  /* Borda com gradiente animado */
+  .border-glow { position: relative; }
+  .border-glow::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: conic-gradient(from var(--angle, 0deg), transparent 0 60%, #168FE5 75%, #7cc8ff 82%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: border-spin 5s linear infinite;
+  }
+  .text-shine {
+    background: linear-gradient(110deg, #168FE5 20%, #bfe3ff 40%, #168FE5 60%) 0 0 / 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite;
+  }
+  .glass { @apply border border-white/10 bg-white/[0.06] backdrop-blur-xl; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
   .reveal.is-visible { opacity: 1; transform: none; }
 }
+
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes border-spin { to { --angle: 360deg; } }
+@keyframes shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

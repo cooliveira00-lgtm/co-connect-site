@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, BadgeCheck, Cpu, Gauge, Headset, Settings2, ShieldCheck, Sparkles, Users, Wrench, HeartHandshake, Rocket, Zap } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { TiltCard } from "@/components/fx/effects";
 import { SectionHeading, CircuitLines } from "@/components/ui/Section";
 import { SERVICE_ICONS, WhatsAppIcon } from "@/components/ui/icons";
 import type { Service } from "@/data/services";
@@ -17,7 +18,8 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
   const Icon = SERVICE_ICONS[service.icon];
   return (
     <Reveal delay={(index % 3) * 80} className="h-full">
-      <article className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(6,21,43,.35)]">
+      <TiltCard className="rounded-2xl">
+      <article className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:shadow-[0_24px_48px_-20px_rgba(6,21,43,.35)]">
         <Link to={`/servicos/${service.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-navy-900" tabIndex={-1} aria-hidden="true">
           <img src={service.image} alt="" loading="lazy" decoding="async" width={1024} height={768} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
@@ -39,6 +41,7 @@ export function ServiceCard({ service, index = 0 }: { service: Service; index?: 
           </div>
         </div>
       </article>
+      </TiltCard>
     </Reveal>
   );
 }
@@ -61,11 +64,11 @@ export function WhyUs() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
             <Reveal key={w.title} delay={(i % 4) * 70} className={i === 6 ? "sm:col-span-2 lg:col-span-1" : ""}>
-              <div className="card group h-full p-6 transition hover:-translate-y-1 hover:border-electric/30">
+              <TiltCard className="rounded-2xl"><div className="card group h-full p-6 transition hover:border-electric/30">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy-950 text-electric-400 transition group-hover:bg-electric group-hover:text-white"><w.icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 font-display text-lg font-bold">{w.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-navy-900/70">{w.text}</p>
-              </div>
+              </div></TiltCard>
             </Reveal>
           ))}
           <Reveal delay={210} className="sm:col-span-2 lg:col-span-1">
@@ -89,7 +92,7 @@ export function CtaBand({ title = "Vamos encontrar a solução certa para si?", 
     <section className="bg-white py-16 sm:py-20">
       <div className="container">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-navy-950 px-6 py-12 text-white sm:px-12 sm:py-14">
+          <div className="border-glow relative overflow-hidden rounded-3xl bg-navy-950 px-6 py-12 text-white sm:px-12 sm:py-14">
             <div className="bg-grid absolute inset-0" />
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-electric/30 blur-3xl" />
             <CircuitLines className="pointer-events-none absolute -bottom-6 right-0 hidden w-[420px] text-electric-500/20 md:block" />

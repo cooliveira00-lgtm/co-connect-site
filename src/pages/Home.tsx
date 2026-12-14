@@ -7,7 +7,11 @@ import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading, CircuitLines } from "@/components/ui/Section";
 import { SERVICE_ICONS, WhatsAppIcon } from "@/components/ui/icons";
-import { ServiceCard, TRUST_ITEMS, WhyUs } from "@/components/blocks";
+import { TRUST_ITEMS, WhyUs } from "@/components/blocks";
+import { ServiceExplorer } from "@/components/ServiceExplorer";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { NetworkCanvas } from "@/components/fx/NetworkCanvas";
+import { Marquee, TiltCard, spotlightMove } from "@/components/fx/effects";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { useServices } from "@/lib/useServices";
 import { waLink, waServiceLink } from "@/lib/whatsapp";
@@ -29,8 +33,10 @@ export default function Home() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
+      <section className="spotlight-hero relative overflow-hidden bg-navy-950 text-white" onPointerMove={spotlightMove}>
         <div className="bg-grid absolute inset-0" />
+        <NetworkCanvas className="opacity-70" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_var(--mx,70%)_var(--my,30%),rgba(22,143,229,.18),transparent_60%)]" />
         <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-electric/15 blur-[120px]" />
         <div className="pointer-events-none absolute -right-20 -top-40 h-[36rem] w-[36rem] rounded-full bg-electric-500/15 blur-[140px]" />
         <div className="container relative grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24 lg:pt-20">
@@ -39,7 +45,7 @@ export default function Home() {
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px] shadow-emerald-400" /> Luanda, Angola · Informática e segurança eletrónica
             </p>
             <h1 className="mt-6 animate-fade-up font-display text-[2.6rem] font-extrabold uppercase leading-[1.02] [animation-delay:80ms] sm:text-6xl lg:text-[4.1rem]">
-              Tecnologia que protege <span className="bg-gradient-to-r from-electric-500 to-electric-400 bg-clip-text text-transparent">o que mais importa.</span>
+              Tecnologia que protege <span className="text-shine">o que mais importa.</span>
             </h1>
             <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-white/85 [animation-delay:160ms]">
               Soluções profissionais em informática, infraestrutura tecnológica e segurança eletrónica para empresas e particulares em Angola.
@@ -48,8 +54,8 @@ export default function Home() {
               Ligamos tecnologia, segurança e confiança para garantir que o seu negócio funcione com estabilidade e tranquilidade.
             </p>
             <div className="mt-8 flex animate-fade-up flex-col gap-3 [animation-delay:260ms] sm:flex-row">
-              <Link to="/contactos#orcamento" className="btn-primary px-6 py-3.5">Solicitar orçamento <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/servicos" className="btn-ghost-dark px-6 py-3.5">Conhecer os nossos serviços</Link>
+              <Link to="/contactos#orcamento" className="btn-primary group px-6 py-3.5">Solicitar orçamento <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+              <Link to="/servicos" className="btn-ghost-dark glass px-6 py-3.5">Conhecer os nossos serviços</Link>
             </div>
             <ul className="mt-10 grid animate-fade-up grid-cols-2 gap-x-6 gap-y-4 [animation-delay:320ms] sm:max-w-lg">
               {TRUST_ITEMS.map((t) => (
@@ -61,15 +67,18 @@ export default function Home() {
           </div>
 
           <div className="relative animate-fade-up [animation-delay:200ms]">
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[conic-gradient(from_180deg,rgba(22,143,229,.0),rgba(22,143,229,.35),rgba(22,143,229,.0))] opacity-70 blur-2xl" />
+            <TiltCard max={5} className="rounded-[28px]">
+            <div className="border-glow relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
               <img src={hero} alt="Técnico da C.O CONNECT a instalar uma câmara de vigilância numa fachada comercial em Luanda" width={1400} height={1050} fetchPriority="high" className="aspect-[4/3.4] w-full object-cover sm:aspect-[4/3]" />
               <div className="absolute inset-0 bg-gradient-to-tr from-navy-950/60 via-transparent to-transparent" />
             </div>
-            <div className="card-dark absolute -left-3 bottom-6 flex items-center gap-3 bg-navy-950/85 px-4 py-3 sm:-left-8">
+            </TiltCard>
+            <div className="glass absolute -left-3 bottom-6 z-10 flex animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 sm:-left-8">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-white"><ShieldCheck className="h-5 w-5" /></span>
               <span><span className="block text-sm font-semibold">Segurança eletrónica</span><span className="text-xs text-mist-300">CCTV · Acessos · Perimetral</span></span>
             </div>
-            <div className="card-dark absolute -right-2 -top-5 hidden items-center gap-3 bg-navy-950/85 px-4 py-3 sm:flex">
+            <div className="glass absolute -right-2 -top-5 z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 [animation-delay:-3s] sm:flex">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
               <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
             </div>
@@ -78,20 +87,16 @@ export default function Home() {
 
         {/* Faixa de serviços */}
         <div className="relative border-t border-white/10 bg-navy-900/60">
-          <div className="container overflow-x-auto [scrollbar-width:none]">
-            <ul className="flex min-w-max items-center justify-between gap-7 py-5 xl:min-w-full">
-              {services.map((s) => {
-                const Icon = SERVICE_ICONS[s.icon];
-                return (
-                  <li key={s.slug}>
-                    <Link to={`/servicos/${s.slug}`} className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-mist-300 transition hover:text-white">
-                      <Icon className="h-4 w-4 text-electric-500" /> {s.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+          <Marquee className="py-5">
+            {services.map((sv) => {
+              const Icon = SERVICE_ICONS[sv.icon];
+              return (
+                <Link key={sv.slug} to={`/servicos/${sv.slug}`} className="flex items-center gap-2.5 whitespace-nowrap text-sm font-medium text-mist-300 transition hover:text-white">
+                  <Icon className="h-4 w-4 text-electric-500" /> {sv.title}
+                </Link>
+              );
+            })}
+          </Marquee>
         </div>
       </section>
 
@@ -137,9 +142,7 @@ export default function Home() {
             <SectionHeading eyebrow="Os nossos serviços" title="Soluções completas para cada necessidade." intro="Da instalação à manutenção, tratamos da tecnologia que mantém a sua casa ou empresa segura e a funcionar." />
             <Reveal><Link to="/servicos" className="btn-outline shrink-0">Todos os serviços <ArrowRight className="h-4 w-4" /></Link></Reveal>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map((s, i) => <ServiceCard key={s.slug} service={s} index={i} />)}
-          </div>
+          <Reveal delay={100} className="mt-12"><ServiceExplorer services={services} /></Reveal>
         </div>
       </section>
 
@@ -165,6 +168,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ProcessSteps />
 
       <WhyUs />
 

@@ -24,11 +24,11 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? "border-white/10 bg-navy-950/95 backdrop-blur-md" : "border-transparent bg-navy-950"}`}>
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? "border-white/10 bg-[#071326]/[0.98] shadow-[0_10px_30px_-15px_rgba(0,0,0,.6)] backdrop-blur-xl" : "border-transparent bg-[#071326]"}`}>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy-950">
         Saltar para o conteúdo
       </a>
-      <div className="container flex h-[72px] items-center justify-between gap-6">
+      <div className={`container flex items-center justify-between gap-6 transition-[height] duration-300 ${scrolled ? "h-[64px]" : "h-[72px]"}`}>
         <Logo />
         <nav aria-label="Navegação principal" className="hidden xl:block">
           <ul className="flex items-center gap-1">
