@@ -17,10 +17,10 @@ export const SITE = {
     instagramHandle: "@co_connect",
   },
   /**
-   * Logótipo oficial: quando o ficheiro original for fornecido, colocar em /public/brand/logo.png
-   * (versão para fundo escuro) e preencher o caminho abaixo. Enquanto vazio, mostra-se apenas o nome em texto.
+   * Logótipo oficial (versão horizontal, fundo azul-marinho), fornecido pela C.O CONNECT.
+   * Usar apenas sobre fundos escuros. Não editar o ficheiro.
    */
-  logoSrc: "" as string,
+  logoSrc: "/brand/logo-horizontal.webp" as string,
 } as const;
 
 export const NAV = [

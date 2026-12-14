@@ -4,6 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 import { LayoutDashboard, Inbox, Wrench, Package, FolderKanban, Settings, LogOut, Loader2, ShieldAlert, ExternalLink, Menu, X, Tags } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { supabase, supabaseReady } from "@/lib/supabase";
+import { SITE } from "@/lib/site";
 import Dashboard from "./Dashboard";
 import Requests from "./Requests";
 import ServicesAdmin from "./ServicesAdmin";
@@ -56,7 +57,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <Seo title="Área administrativa" description="Área reservada." noindex />
       <div className="bg-grid absolute inset-0" />
       <div className="relative w-full max-w-md">
-        <p className="mb-8 text-center font-display text-2xl font-extrabold">C.O CONNECT <span className="block text-xs font-medium uppercase tracking-[0.22em] text-mist-300">Painel administrativo</span></p>
+        <div className="mb-8 text-center"><img src={SITE.logoSrc} alt="C.O CONNECT – Comércio & Serviços" width={720} height={167} className="mx-auto h-12 w-auto" /><p className="mt-3 text-xs font-medium uppercase tracking-[0.22em] text-mist-300">Painel administrativo</p></div>
         {children}
         <Link to="/" className="mt-8 block text-center text-sm text-mist-300 hover:text-white">← Voltar ao website</Link>
       </div>
@@ -160,11 +161,11 @@ function AdminLayout({ email }: { email: string }) {
     <div className="min-h-screen bg-mist lg:flex">
       <Seo title="Painel administrativo" description="Área reservada." noindex />
       <aside className="hidden w-64 shrink-0 flex-col bg-navy-950 p-5 lg:sticky lg:top-0 lg:flex lg:h-screen">
-        <p className="mb-8 px-1 font-display text-lg font-extrabold text-white">C.O CONNECT <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-mist-300">Administração</span></p>
+        <div className="mb-8 px-1"><img src={SITE.logoSrc} alt="C.O CONNECT" width={720} height={167} className="h-9 w-auto" /><p className="mt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-mist-300">Administração</p></div>
         {nav}{foot}
       </aside>
       <header className="sticky top-0 z-30 flex items-center justify-between bg-navy-950 px-4 py-3 text-white lg:hidden">
-        <p className="font-display font-extrabold">C.O CONNECT · Admin</p>
+        <img src={SITE.logoSrc} alt="C.O CONNECT · Administração" width={720} height={167} className="h-8 w-auto" />
         <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="rounded-lg border border-white/15 p-2">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </header>
       {open && <div className="fixed inset-x-0 top-[60px] z-30 bg-navy-950 p-4 lg:hidden">{nav}{foot}</div>}

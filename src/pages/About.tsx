@@ -1,4 +1,4 @@
-import team from "@/assets/img/team-infrastructure.webp";
+import { cctvEscritorio } from "@/data/realPhotos";
 import { Target, Eye } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { PageHero, SectionHeading } from "@/components/ui/Section";
@@ -32,7 +32,7 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal delay={100}>
-            <img src={team} alt="Técnicos a trabalhar numa infraestrutura tecnológica" loading="lazy" width={1200} height={912} className="aspect-[4/3.2] w-full rounded-3xl object-cover shadow-card" />
+            <img src={cctvEscritorio} alt="Técnico da C.O CONNECT a configurar um sistema de videovigilância num escritório" loading="lazy" width={825} height={1100} className="aspect-[4/4.4] w-full rounded-3xl object-cover object-[center_35%] shadow-card" />
           </Reveal>
         </div>
       </section>

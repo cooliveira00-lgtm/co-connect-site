@@ -7,6 +7,8 @@ import { CtaBand } from "@/components/blocks";
 import { usePublicProjects } from "@/lib/usePublicData";
 import { publicMediaUrl } from "@/lib/supabase";
 import { PROJECT_TYPES } from "@/data/services";
+import { REAL_PHOTOS } from "@/data/realPhotos";
+import { SectionHeading } from "@/components/ui/Section";
 import type { ProjectRow } from "@/lib/types";
 
 export default function Projects() {
@@ -20,6 +22,21 @@ export default function Projects() {
     <>
       <Seo title="Projetos realizados" description="Projetos da C.O CONNECT em Angola: câmaras de vigilância, cercas elétricas, portões automáticos, biometria, bastidores de rede e UPS." />
       <PageHero eyebrow="Projetos realizados" title="Tecnologia aplicada a resultados reais." intro="Instalações de segurança eletrónica, redes e energia realizadas pela nossa equipa." />
+      <section className="py-16 sm:py-24">
+        <div className="container">
+          <SectionHeading eyebrow="No terreno" title="A nossa equipa em ação." intro="Fotografias reais de instalações de videovigilância e salas de monitorização feitas pela C.O CONNECT." />
+          <div className="mt-10 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+            {REAL_PHOTOS.map((p, i) => (
+              <Reveal key={p.caption} delay={(i % 3) * 70}>
+                <figure className="group relative break-inside-avoid overflow-hidden rounded-2xl bg-navy-900">
+                  <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 pt-10 text-xs font-medium text-white sm:text-sm">{p.caption}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="bg-mist py-14 sm:py-20">
         <div className="container">
           {loading ? (
@@ -27,8 +44,8 @@ export default function Projects() {
           ) : data.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-navy-950/15 bg-white p-10 text-center">
               <FolderOpen className="mx-auto h-10 w-10 text-electric" />
-              <h2 className="mt-4 font-display text-xl font-bold">Galeria em preparação</h2>
-              <p className="mx-auto mt-2 max-w-xl text-navy-900/65">Em breve vamos publicar aqui fotografias dos nossos trabalhos em:</p>
+              <h2 className="mt-4 font-display text-xl font-bold">Fichas de projeto em preparação</h2>
+              <p className="mx-auto mt-2 max-w-xl text-navy-900/65">Em breve vamos publicar aqui projetos detalhados nas áreas de:</p>
               <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-2">
                 {PROJECT_TYPES.map((t) => <li key={t} className="rounded-full border border-navy-950/10 px-3.5 py-1.5 text-sm">{t}</li>)}
               </ul>
