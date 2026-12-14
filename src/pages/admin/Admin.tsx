@@ -12,6 +12,7 @@ import ProductsAdmin from "./ProductsAdmin";
 import CategoriesAdmin from "./CategoriesAdmin";
 import ProjectsAdmin from "./ProjectsAdmin";
 import SettingsAdmin from "./SettingsAdmin";
+import { RequestAlertsProvider, useRequestAlerts } from "@/components/admin/RequestAlerts";
 
 type AuthState = "loading" | "signed_out" | "recovery" | "checking" | "not_admin" | "admin";
 
@@ -139,19 +140,26 @@ const MENU = [
 ];
 
 function AdminLayout({ email }: { email: string }) {
+  return <RequestAlertsProvider><AdminShell email={email} /></RequestAlertsProvider>;
+}
+
+function AdminShell({ email }: { email: string }) {
   const [open, setOpen] = useState(false);
+  const { pending, live } = useRequestAlerts();
   const nav = (
     <nav className="flex flex-1 flex-col gap-1">
       {MENU.map((m) => (
         <NavLink key={m.to} to={m.to === "" ? "/admin" : `/admin/${m.to}`} end={m.to === ""} onClick={() => setOpen(false)}
           className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${isActive ? "bg-electric text-white" : "text-mist-300 hover:bg-white/5 hover:text-white"}`}>
           <m.icon className="h-4 w-4" /> {m.label}
+          {m.to === "pedidos" && pending > 0 && <span className="ml-auto inline-flex min-w-6 items-center justify-center rounded-full bg-amber-400 px-1.5 text-xs font-bold text-navy-950" aria-label={`${pending} pedidos pendentes`}>{pending}</span>}
         </NavLink>
       ))}
     </nav>
   );
   const foot = (
     <div className="mt-6 space-y-2 border-t border-white/10 pt-4 text-sm">
+      <p className="flex items-center gap-2 px-1 text-xs text-mist-300"><span className={`h-2 w-2 rounded-full ${live ? "bg-emerald-400 shadow-[0_0_8px] shadow-emerald-400" : "bg-mist-300/50"}`} />{live ? "Avisos em tempo real ativos" : "Avisos a cada minuto"}</p>
       <p className="truncate px-1 text-xs text-mist-300">{email}</p>
       <Link to="/" className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-mist-300 hover:bg-white/5 hover:text-white"><ExternalLink className="h-4 w-4" /> Ver website</Link>
       <button onClick={() => supabase!.auth.signOut()} className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-mist-300 hover:bg-white/5 hover:text-white"><LogOut className="h-4 w-4" /> Terminar sessão</button>
@@ -166,6 +174,7 @@ function AdminLayout({ email }: { email: string }) {
       </aside>
       <header className="sticky top-0 z-30 flex items-center justify-between bg-navy-950 px-4 py-3 text-white lg:hidden">
         <img src={SITE.logoSrc} alt="C.O CONNECT · Administração" width={720} height={167} className="h-8 w-auto" />
+        {pending > 0 && <span className="ml-auto mr-3 rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-navy-950">{pending} pendente{pending > 1 ? "s" : ""}</span>}
         <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="rounded-lg border border-white/15 p-2">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </header>
       {open && <div className="fixed inset-x-0 top-[60px] z-30 bg-navy-950 p-4 lg:hidden">{nav}{foot}</div>}

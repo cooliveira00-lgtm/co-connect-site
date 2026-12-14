@@ -4,6 +4,24 @@ import { Inbox, Clock, Search, CheckCircle2, Package, ArrowRight } from "lucide-
 import { supabase } from "@/lib/supabase";
 import { PageTitle, fmtDate } from "@/components/admin/ui";
 import { STATUS_LABEL, type RequestRow } from "@/lib/types";
+import { useRequestAlerts } from "@/components/admin/RequestAlerts";
+import { BellRing } from "lucide-react";
+
+function NotifyBanner() {
+  const { notifyPermission, enableNotifications } = useRequestAlerts();
+  if (notifyPermission === "granted" || notifyPermission === "unsupported") return null;
+  return (
+    <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-electric/20 bg-electric/5 p-4 sm:flex-row sm:items-center">
+      <BellRing className="h-6 w-6 shrink-0 text-electric" />
+      <p className="flex-1 text-sm text-navy-900/80">
+        {notifyPermission === "denied"
+          ? "As notificações estão bloqueadas neste navegador. Para as receber, permita notificações para este site nas definições do navegador."
+          : "Receba um aviso no computador ou telemóvel sempre que entrar um pedido novo, mesmo com outro separador aberto."}
+      </p>
+      {notifyPermission === "default" && <button onClick={enableNotifications} className="btn-primary shrink-0 py-2.5">Ativar notificações</button>}
+    </div>
+  );
+}
 
 type Counts = { total: number | null; pendente: number | null; em_analise: number | null; concluido: number | null; produtos: number | null };
 
@@ -12,6 +30,7 @@ export default function Dashboard() {
   const [recent, setRecent] = useState<RequestRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const { pending } = useRequestAlerts();
   useEffect(() => {
     const sb = supabase!;
     const count = (q: PromiseLike<{ count: number | null; error: { message: string } | null }>) => q.then((r) => { if (r.error) setError(r.error.message); return r.count; });
@@ -23,7 +42,7 @@ export default function Dashboard() {
       count(sb.from("products").select("id", { count: "exact", head: true })),
     ]).then(([total, pendente, em_analise, concluido, produtos]) => setC({ total, pendente, em_analise, concluido, produtos }));
     sb.from("requests").select("*").order("created_at", { ascending: false }).limit(6).then(({ data }) => setRecent((data as RequestRow[]) ?? []));
-  }, []);
+  }, [pending]);
 
   const cards = [
     { label: "Total de pedidos", value: c.total, icon: Inbox, tone: "bg-electric/10 text-electric" },
@@ -36,6 +55,7 @@ export default function Dashboard() {
   return (
     <>
       <PageTitle title="Dashboard" />
+      <NotifyBanner />
       {error && <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">Erro ao carregar dados: {error}</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map((k) => (

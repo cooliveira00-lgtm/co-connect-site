@@ -5,6 +5,7 @@ import { Modal, PageTitle, Empty, fmtDate, confirmDelete } from "@/components/ad
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { STATUS_LABEL, type RequestRow, type RequestStatus } from "@/lib/types";
 import { waLink } from "@/lib/whatsapp";
+import { useRequestAlerts } from "@/components/admin/RequestAlerts";
 
 const KIND_LABEL = { orcamento: "Orçamento", contrato: "Contrato", contacto: "Contacto" } as const;
 const STATUS_TONE: Record<RequestStatus, string> = {
@@ -24,7 +25,8 @@ export default function Requests() {
       setError(error?.message ?? null); setRows((data as RequestRow[]) ?? []);
     });
   }, []);
-  useEffect(load, [load]);
+  const { pending, refresh } = useRequestAlerts();
+  useEffect(load, [load, pending]);
 
   const list = useMemo(() => (rows ?? []).filter((r) => {
     if (status !== "all" && r.status !== status) return false;
@@ -66,7 +68,7 @@ export default function Requests() {
           </div>
         </div>
       )}
-      {sel && <RequestDetail row={sel} onClose={() => setSel(null)} onChanged={(r) => { setRows((cur) => (r ? cur!.map((x) => (x.id === r.id ? r : x)) : cur!.filter((x) => x.id !== sel.id))); setSel(r); }} />}
+      {sel && <RequestDetail row={sel} onClose={() => setSel(null)} onChanged={(r) => { refresh(); setRows((cur) => (r ? cur!.map((x) => (x.id === r.id ? r : x)) : cur!.filter((x) => x.id !== sel.id))); setSel(r); }} />}
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone } from "lucide-react";
+import { Clock, MapPin, Phone } from "lucide-react";
+import { useSettings } from "@/lib/usePublicData";
 import { Logo } from "./Logo";
 import { NAV, SITE } from "@/lib/site";
 import { SERVICES } from "@/data/services";
@@ -8,6 +9,7 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const hours = useSettings().business_hours?.trim();
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-mist-300">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
@@ -32,6 +34,7 @@ export function Footer() {
         </FooterCol>
         <FooterCol title="Contactos">
           <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" />{SITE.location}</li>
+          {hours && <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" /><span className="whitespace-pre-line">{hours}</span></li>}
           <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-electric-500" /><a className="hover:text-white" href={`tel:+${SITE.whatsappNumber}`}>{SITE.whatsappDisplay}</a></li>
           <li><a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-2 px-4 py-2.5"><WhatsAppIcon className="h-4 w-4" /> Falar no WhatsApp</a></li>
         </FooterCol>
