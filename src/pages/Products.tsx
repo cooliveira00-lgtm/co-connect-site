@@ -84,7 +84,7 @@ function ProductCard({ product, category, index }: { product: ProductRow; catego
     <Reveal delay={(index % 4) * 60} className="h-full">
       <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
         <div className="relative aspect-square overflow-hidden bg-mist">
-          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105" /> : <ProductPlaceholder category={category} />}
+          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <ProductPlaceholder category={category} />}
           {category && <span className="absolute left-3 top-3 rounded-full bg-navy-950/85 px-3 py-1 text-[11px] font-medium text-white">{category}</span>}
         </div>
         <div className="flex flex-1 flex-col p-5">
