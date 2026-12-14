@@ -1,3 +1,5 @@
+import logoHorizontal from "@/assets/logo-horizontal.webp";
+
 /**
  * Dados institucionais CONFIRMADOS da C.O CONNECT (Angola).
  * Não adicionar aqui contactos, moradas ou horários que não tenham sido confirmados pelo fundador.
@@ -20,7 +22,7 @@ export const SITE = {
    * Logótipo oficial (versão horizontal, fundo azul-marinho), fornecido pela C.O CONNECT.
    * Usar apenas sobre fundos escuros. Não editar o ficheiro.
    */
-  logoSrc: "/brand/logo-horizontal.webp" as string,
+  logoSrc: logoHorizontal as string,
 } as const;
 
 export const NAV = [

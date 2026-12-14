@@ -153,7 +153,7 @@ function AdminLayout({ email }: { email: string }) {
   const foot = (
     <div className="mt-6 space-y-2 border-t border-white/10 pt-4 text-sm">
       <p className="truncate px-1 text-xs text-mist-300">{email}</p>
-      <a href="/" target="_blank" rel="noopener" className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-mist-300 hover:bg-white/5 hover:text-white"><ExternalLink className="h-4 w-4" /> Ver website</a>
+      <Link to="/" className="flex items-center gap-2 rounded-xl px-3.5 py-2 text-mist-300 hover:bg-white/5 hover:text-white"><ExternalLink className="h-4 w-4" /> Ver website</Link>
       <button onClick={() => supabase!.auth.signOut()} className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-mist-300 hover:bg-white/5 hover:text-white"><LogOut className="h-4 w-4" /> Terminar sessão</button>
     </div>
   );

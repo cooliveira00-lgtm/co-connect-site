@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { Send, Loader2, User, Building2 } from "lucide-react";
 import { TextField, SelectField, TextArea, Honeypot } from "./fields";
 import { FormResult } from "./FormResult";
@@ -75,7 +76,7 @@ export function QuoteForm({ defaultService = "" }: { defaultService?: string }) 
       <SelectField label="Serviço pretendido" required options={SERVICE_OPTIONS} value={v.service} onChange={set("service")} error={errors.service} />
       <TextArea className="sm:col-span-2" label="Descrição do pedido" required placeholder="Descreva o local, o que pretende instalar ou resolver, e outras informações úteis." value={v.message} onChange={set("message")} error={errors.message} />
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-navy-900/55">Ao enviar, aceita que a C.O CONNECT use estes dados para responder ao seu pedido. <a href="/privacidade" className="underline">Política de privacidade</a>.</p>
+        <p className="text-xs text-navy-900/55">Ao enviar, aceita que a C.O CONNECT use estes dados para responder ao seu pedido. <Link to="/privacidade" className="underline">Política de privacidade</Link>.</p>
         <button type="submit" disabled={busy} className="btn-primary shrink-0 px-6 py-3.5 uppercase">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Enviar pedido de orçamento
         </button>
