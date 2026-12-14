@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Search, PackageSearch, Package, MessageCircleQuestion } from "lucide-react";
+import { Search, PackageSearch, Package, MessageCircleQuestion, Cctv, HardDrive, Fingerprint, DoorOpen, Cog, Cable, Router, Monitor, BatteryCharging, Keyboard, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { PageHero } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -19,7 +19,7 @@ export default function Products() {
   const [cat, setCat] = useState<string>("all");
   const [q, setQ] = useState("");
 
-  const catName = useMemo(() => new Map(categories.data.map((c) => [c.id, c.name])), [categories.data]);
+  const catName = useMemo(() => new Map(categories.data.length ? categories.data.map((c) => [c.id, c.name]) : PRODUCT_CATEGORIES.map((n) => [n, n])), [categories.data]);
   const catList = categories.data.length ? categories.data.map((c) => ({ id: c.id, name: c.name })) : PRODUCT_CATEGORIES.map((n) => ({ id: n, name: n }));
 
   const filtered = products.data.filter((p) => {
@@ -33,8 +33,8 @@ export default function Products() {
 
   return (
     <>
-      <Seo title="Produtos e equipamentos" description="Câmaras de vigilância, DVR/NVR, controlo de acessos, videoporteiros, motores para portões, redes, computadores, UPS e acessórios em Angola. Consulte preços pelo WhatsApp." />
-      <PageHero eyebrow="Produtos e equipamentos" title="Equipamentos para segurança e tecnologia." intro="Consulte os equipamentos que comercializamos e peça o preço ou um orçamento diretamente pelo WhatsApp." />
+      <Seo title="Loja – equipamentos de segurança e informática" description="Câmaras de vigilância, DVR/NVR, controlo de acessos, videoporteiros, motores para portões, redes, computadores, UPS e acessórios em Angola. Consulte preços pelo WhatsApp." />
+      <PageHero eyebrow="Loja C.O CONNECT" title="Equipamentos para segurança e tecnologia." intro="Consulte os equipamentos que comercializamos e peça o preço ou um orçamento diretamente pelo WhatsApp." />
 
       <section className="bg-mist py-12 sm:py-16">
         <div className="container">
@@ -72,13 +72,19 @@ export default function Products() {
   );
 }
 
+const CATEGORY_ICONS: [RegExp, LucideIcon][] = [
+  [/câmara/i, Cctv], [/gravador|dvr|nvr/i, HardDrive], [/acesso/i, Fingerprint], [/videoporteiro/i, DoorOpen], [/motor|port[ãa]o/i, Cog],
+  [/router|switch/i, Router], [/rede/i, Cable], [/computador/i, Monitor], [/ups|bateria/i, BatteryCharging], [/acess[óo]rio/i, Keyboard],
+];
+const iconFor = (category?: string): LucideIcon => CATEGORY_ICONS.find(([re]) => re.test(category ?? ""))?.[1] ?? Package;
+
 function ProductCard({ product, category, index }: { product: ProductRow; category?: string; index: number }) {
   const img = publicMediaUrl(product.image_path);
   return (
     <Reveal delay={(index % 4) * 60} className="h-full">
       <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
         <div className="relative aspect-square overflow-hidden bg-mist">
-          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-mist-300"><Package className="h-14 w-14" /></div>}
+          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105" /> : <ProductPlaceholder category={category} />}
           {category && <span className="absolute left-3 top-3 rounded-full bg-navy-950/85 px-3 py-1 text-[11px] font-medium text-white">{category}</span>}
         </div>
         <div className="flex flex-1 flex-col p-5">
@@ -95,6 +101,17 @@ function ProductCard({ product, category, index }: { product: ProductRow; catego
         </div>
       </article>
     </Reveal>
+  );
+}
+
+function ProductPlaceholder({ category }: { category?: string }) {
+  const Icon = iconFor(category);
+  return (
+    <div className="relative flex h-full items-center justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800">
+      <div className="bg-grid absolute inset-0" />
+      <div className="absolute h-40 w-40 rounded-full bg-electric/25 blur-3xl" />
+      <Icon strokeWidth={1.3} className="relative h-20 w-20 text-electric-400 transition duration-500 group-hover:scale-110" />
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
+import { SAMPLE_PRODUCT_ROWS } from "@/data/sampleProducts";
 import type { CategoryRow, ProductRow, ProjectRow, SettingsRow } from "./types";
 
 type State<T> = { data: T; loading: boolean; error: string | null };
@@ -17,8 +18,9 @@ function useQuery<T>(run: () => PromiseLike<{ data: unknown; error: { message: s
   return state;
 }
 
+/** Produtos da loja. Sem Supabase configurado (pré-visualização), mostra os produtos-modelo. */
 export const usePublicProducts = () =>
-  useQuery<ProductRow[]>(() => supabase?.from("products_public").select("*").order("created_at", { ascending: false }) ?? null, []);
+  useQuery<ProductRow[]>(() => supabase?.from("products_public").select("*").order("created_at", { ascending: true }) ?? null, supabase ? [] : SAMPLE_PRODUCT_ROWS);
 
 export const useCategories = () =>
   useQuery<CategoryRow[]>(() => supabase?.from("product_categories").select("*").order("sort_order") ?? null, []);

@@ -33,6 +33,7 @@ export default function ProductsAdmin() {
   return (
     <>
       <PageTitle title="Produtos" action={<button className="btn-primary" onClick={() => setEdit({ active: true, availability: "consultar", show_price: false })}><Plus className="h-4 w-4" /> Adicionar produto</button>} />
+      <p className="mb-5 text-sm text-navy-900/60">Os produtos marcados como <strong>Modelo</strong> são exemplos sem marca nem preço. Ao editar e guardar um, passa a ser um produto normal.</p>
       <div className="card mb-5 flex flex-col gap-3 p-4 sm:flex-row">
         <label className="relative flex-1"><Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-mist-300" /><input className="input pl-10" placeholder="Pesquisar produto" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Pesquisar produto" /></label>
         <select className="input sm:w-64" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoria"><option value="all">Todas as categorias</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
@@ -45,7 +46,7 @@ export default function ProductsAdmin() {
             <tbody className="divide-y divide-navy-950/5">
               {list.map((p) => (
                 <tr key={p.id}>
-                  <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-mist">{p.image_path ? <img src={publicMediaUrl(p.image_path)!} alt="" className="h-full w-full object-cover" /> : <Package className="h-5 w-5 text-mist-300" />}</div><span className="font-semibold">{p.name}</span></div></td>
+                  <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-mist">{p.image_path ? <img src={publicMediaUrl(p.image_path)!} alt="" className="h-full w-full object-cover" /> : <Package className="h-5 w-5 text-mist-300" />}</div><span className="font-semibold">{p.name}{p.is_sample && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800">Modelo</span>}</span></div></td>
                   <td className="px-4 py-3">{catName.get(p.category_id ?? "") ?? "–"}</td>
                   <td className="px-4 py-3">{p.price != null ? formatKz(p.price) : "–"}{p.price != null && !p.show_price && <span className="block text-xs text-navy-900/50">oculto no site</span>}</td>
                   <td className="px-4 py-3">{AVAILABILITY_LABEL[p.availability]}</td>
@@ -74,7 +75,7 @@ function ProductForm({ initial, cats, onClose, onSaved }: { initial: Partial<Pro
     const price = v.price.trim() ? Number(v.price.replace(/\s/g, "").replace(",", ".")) : null;
     if (price != null && (Number.isNaN(price) || price < 0)) return setErr("Preço inválido.");
     setBusy(true); setErr(null);
-    const payload = { name: v.name.trim(), description: v.description.trim() || null, category_id: v.category_id || null, price, show_price: v.show_price && price != null, availability: v.availability, active: v.active, image_path: v.image_path };
+    const payload = { is_sample: false, name: v.name.trim(), description: v.description.trim() || null, category_id: v.category_id || null, price, show_price: v.show_price && price != null, availability: v.availability, active: v.active, image_path: v.image_path };
     const { error } = initial.id ? await supabase!.from("products").update(payload).eq("id", initial.id) : await supabase!.from("products").insert(payload);
     setBusy(false);
     if (error) return setErr(error.message);

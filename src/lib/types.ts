@@ -45,6 +45,7 @@ export interface ProductRow {
   show_price: boolean;
   availability: "consultar" | "disponivel" | "sob_encomenda" | "indisponivel";
   active: boolean;
+  is_sample?: boolean;
   created_at: string;
 }
 

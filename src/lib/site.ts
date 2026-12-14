@@ -30,7 +30,7 @@ export const NAV = [
   { to: "/sobre", label: "Sobre nós" },
   { to: "/servicos", label: "Serviços" },
   { to: "/assistencia-tecnica", label: "Assistência técnica" },
-  { to: "/produtos", label: "Produtos" },
+  { to: "/loja", label: "Loja" },
   { to: "/projetos", label: "Projetos" },
   { to: "/contactos", label: "Contactos" },
 ] as const;

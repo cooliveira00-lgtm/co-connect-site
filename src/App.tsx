@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
@@ -44,7 +44,8 @@ export default function App() {
           <Route path="servicos" element={<Services />} />
           <Route path="servicos/:slug" element={<ServiceDetail />} />
           <Route path="assistencia-tecnica" element={<Assistance />} />
-          <Route path="produtos" element={<Products />} />
+          <Route path="loja" element={<Products />} />
+          <Route path="produtos" element={<Navigate to="/loja" replace />} />
           <Route path="projetos" element={<Projects />} />
           <Route path="contactos" element={<Contacts />} />
           <Route path="privacidade" element={<Legal kind="privacidade" />} />

@@ -119,8 +119,10 @@ create table if not exists public.products (
   price numeric(14,2) check (price is null or price >= 0),
   show_price boolean not null default false,
   availability text not null default 'consultar' check (availability in ('consultar','disponivel','sob_encomenda','indisponivel')),
-  active boolean not null default true
+  active boolean not null default true,
+  is_sample boolean not null default false
 );
+alter table public.products add column if not exists is_sample boolean not null default false;
 drop trigger if exists products_touch on public.products;
 create trigger products_touch before update on public.products for each row execute function public.touch_updated_at();
 alter table public.products enable row level security;
@@ -201,3 +203,25 @@ on conflict (slug) do nothing;
 
 insert into public.site_settings (key, value) values ('business_hours',''),('map_embed_url','')
 on conflict (key) do nothing;
+
+-- Produtos-modelo da loja (sem marca, preço ou características): editar ou eliminar no painel.
+insert into public.products (name, description, category_id, availability, is_sample)
+select v.name, v.description, c.id, 'consultar', true
+from (values
+  ('Câmara de vigilância IP','Câmara IP para interior ou exterior. Consulte os modelos disponíveis.','cameras-de-vigilancia'),
+  ('Câmara com visão noturna','Câmara para vigilância com pouca luz. Consulte os modelos disponíveis.','cameras-de-vigilancia'),
+  ('Gravador NVR','Gravador para sistemas de câmaras IP.','gravadores-dvr-e-nvr'),
+  ('Gravador DVR','Gravador para sistemas de câmaras analógicas.','gravadores-dvr-e-nvr'),
+  ('Leitor biométrico','Controlo de entradas por impressão digital ou cartão.','equipamentos-de-controlo-de-acessos'),
+  ('Kit videoporteiro','Videoporteiro para residências e escritórios.','videoporteiros'),
+  ('Motor para portão de correr','Automatização de portões de correr.','motores-para-portoes'),
+  ('Cabo de rede e acessórios de cablagem','Material para cablagem estruturada.','equipamentos-de-redes'),
+  ('Switch de rede','Switch para redes de escritório e empresariais.','routers-e-switches'),
+  ('Router Wi-Fi','Router para redes domésticas e empresariais.','routers-e-switches'),
+  ('Computador de secretária','Computadores para escritório. Consulte configurações.','computadores-e-perifericos'),
+  ('UPS para escritório','Proteção de computadores e equipamentos contra cortes de energia.','ups-e-baterias'),
+  ('Baterias para UPS','Substituição de baterias de UPS.','ups-e-baterias'),
+  ('Teclado e rato','Acessórios para computador.','acessorios-informaticos')
+) as v(name, description, cat_slug)
+join public.product_categories c on c.slug = v.cat_slug
+where not exists (select 1 from public.products p where p.name = v.name);

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Cpu, HeartHandshake, Activity, CheckCircle2, MapPin, Phone, Headset } from "lucide-react";
 import hero from "@/assets/img/hero-technician.webp";
-import { gravadorUps, REAL_PHOTOS } from "@/data/realPhotos";
+import { cctvEscritorio, REAL_PHOTOS } from "@/data/realPhotos";
 import contract from "@/assets/img/contract-team.webp";
 import { Seo } from "@/components/Seo";
 import { Reveal } from "@/components/ui/Reveal";
@@ -99,7 +99,7 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="relative order-2 lg:order-1">
-            <img src={gravadorUps} alt="Técnico da C.O CONNECT a preparar um gravador de vídeo e uma UPS num escritório" loading="lazy" width={720} height={960} className="aspect-[4/4.2] w-full rounded-3xl object-cover object-[center_30%] shadow-card" />
+            <img src={cctvEscritorio} alt="Técnico da C.O CONNECT a configurar um sistema de videovigilância num escritório" loading="lazy" width={825} height={1100} className="aspect-[4/4.2] w-full rounded-3xl object-cover object-[center_35%] shadow-card" />
             <div className="absolute -bottom-6 right-6 hidden rounded-2xl bg-navy-950 p-5 text-white shadow-glow sm:block">
               <p className="font-display text-sm font-bold uppercase tracking-wider text-electric-400">A nossa missão</p>
               <p className="mt-1 max-w-[16rem] text-sm text-mist-300">Melhorar a segurança, eficiência e continuidade das operações através da tecnologia.</p>
@@ -153,7 +153,7 @@ export default function Home() {
             <Reveal><Link to="/projetos" className="btn-outline shrink-0">Ver projetos <ArrowRight className="h-4 w-4" /></Link></Reveal>
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {REAL_PHOTOS.slice(0, 4).map((p, i) => (
+            {REAL_PHOTOS.filter((p) => p.src !== cctvEscritorio).slice(0, 4).map((p, i) => (
               <Reveal key={p.caption} delay={i * 70}>
                 <figure className="group relative overflow-hidden rounded-2xl bg-navy-900">
                   <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105" />
