@@ -1,0 +1,41 @@
+/**
+ * Dados institucionais CONFIRMADOS da C.O CONNECT (Angola).
+ * Não adicionar aqui contactos, moradas ou horários que não tenham sido confirmados pelo fundador.
+ */
+export const SITE = {
+  name: "C.O CONNECT",
+  legalName: "C.O CONNECT – Comércio & Serviços",
+  slogan: "Tecnologia que protege o que mais importa.",
+  signature: "Tecnologia, segurança e confiança para o seu dia a dia.",
+  url: (import.meta.env.VITE_SITE_URL as string | undefined) || "https://coconnect.com",
+  whatsappNumber: "244951056009",
+  whatsappDisplay: "+244 951 056 009",
+  location: "Zango 4, Lado B, Luanda, Angola",
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=100070388355019",
+    instagram: "https://www.instagram.com/co_connect",
+    instagramHandle: "@co_connect",
+  },
+  /**
+   * Logótipo oficial: quando o ficheiro original for fornecido, colocar em /public/brand/logo.png
+   * (versão para fundo escuro) e preencher o caminho abaixo. Enquanto vazio, mostra-se apenas o nome em texto.
+   */
+  logoSrc: "" as string,
+} as const;
+
+export const NAV = [
+  { to: "/", label: "Início" },
+  { to: "/sobre", label: "Sobre nós" },
+  { to: "/servicos", label: "Serviços" },
+  { to: "/assistencia-tecnica", label: "Assistência técnica" },
+  { to: "/produtos", label: "Produtos" },
+  { to: "/projetos", label: "Projetos" },
+  { to: "/contactos", label: "Contactos" },
+] as const;
+
+/** Províncias de Angola (divisão político-administrativa em vigor desde 2025). */
+export const PROVINCES = [
+  "Bengo", "Benguela", "Bié", "Cabinda", "Cuando", "Cubango", "Cuanza Norte", "Cuanza Sul", "Cunene",
+  "Huambo", "Huíla", "Icolo e Bengo", "Luanda", "Lunda Norte", "Lunda Sul", "Malanje", "Moxico",
+  "Moxico Leste", "Namibe", "Uíge", "Zaire",
+];
