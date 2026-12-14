@@ -67,8 +67,8 @@ Qualquer alojamento de sites estáticos serve (Vercel, Netlify, Cloudflare Pages
 
 ## O que ainda depende da C.O CONNECT
 
-- **Logótipo oficial**: colocar o ficheiro em `public/brand/logo.png` e definir `logoSrc: "/brand/logo.png"` em `src/lib/site.ts`. Até lá aparece apenas o nome em texto.
+- **Logótipo**: o oficial está em `public/brand/` (versão para fundo escuro); só deve ser usado sobre fundos azul-marinho.
 - **Domínio**: o SEO usa `https://coconnect.com` (`VITE_SITE_URL`, `public/robots.txt`, `public/sitemap.xml`, `index.html`). Atualizar se o domínio final for outro.
 - **Horário de atendimento** e **mapa**: no painel → Definições.
 - **Produtos e projetos reais**: no painel (nada foi inventado; as páginas mostram estados "em preparação" enquanto vazias).
-- **Fotografias**: as atuais vieram do projeto anterior do site (repositório `c.o-connect`). Podem ser substituídas por fotografias reais no painel → Serviços.
+- **Fotografias**: as dos serviços vieram do projeto anterior do site (`c.o-connect`) e podem ser trocadas no painel → Serviços. As fotografias reais da equipa estão em `src/assets/img/real/`.
