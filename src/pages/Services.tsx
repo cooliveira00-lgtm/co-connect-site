@@ -10,7 +10,7 @@ export default function Services() {
   return (
     <>
       <Seo title="Serviços" description="CCTV, controlo de acessos, cercas elétricas e portões automáticos, informática e redes, UPS, criação de websites e consultoria em Angola." />
-      <PageHero eyebrow="Serviços" title="Soluções profissionais de tecnologia e segurança." intro="Instalação, configuração e manutenção com acompanhamento técnico, para empresas e particulares em Angola.">
+      <PageHero eyebrow="Serviços" title="Serviços." intro="Instalamos, configuramos e fazemos a manutenção, para empresas e particulares em Angola. Escolha um serviço para ver o que inclui.">
         <Link to="/contactos#orcamento" className="btn-primary">Solicitar orçamento <ArrowRight className="h-4 w-4" /></Link>
       </PageHero>
       <section className="bg-mist py-16 sm:py-24">

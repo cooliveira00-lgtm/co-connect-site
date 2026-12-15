@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
-import { NetworkCanvas } from "@/components/fx/NetworkCanvas";
 
 export function SectionHeading({ eyebrow, title, intro, dark, center }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; dark?: boolean; center?: boolean }) {
   return (
@@ -16,15 +15,11 @@ export function SectionHeading({ eyebrow, title, intro, dark, center }: { eyebro
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-navy-950 text-white">
-      <div className="bg-grid absolute inset-0" />
-      <NetworkCanvas className="opacity-40" />
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-electric/20 blur-[120px]" />
-      <CircuitLines className="pointer-events-none absolute bottom-0 right-0 hidden w-[520px] text-electric-500/25 lg:block" />
       <div className="container relative py-16 sm:py-24">
-        <p className="eyebrow animate-fade-up">{eyebrow}</p>
-        <h1 className="mt-4 max-w-4xl animate-fade-up font-display text-4xl font-extrabold uppercase leading-[1.05] [animation-delay:80ms] sm:text-5xl lg:text-6xl">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-mist-300 [animation-delay:160ms]">{intro}</p>}
-        {children && <div className="mt-8 animate-fade-up [animation-delay:240ms]">{children}</div>}
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold uppercase leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h1>
+        {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mist-300">{intro}</p>}
+        {children && <div className="mt-8">{children}</div>}
       </div>
     </section>
   );

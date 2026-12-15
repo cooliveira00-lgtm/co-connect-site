@@ -34,7 +34,7 @@ export default function ServiceDetail() {
           </div>
           <div className="relative">
             <img src={service.image} alt={service.image_alt ?? service.title} width={1024} height={768} className="aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover" />
-            <span className="absolute -bottom-5 left-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-electric text-white shadow-glow"><Icon className="h-7 w-7" /></span>
+            <span className="absolute -bottom-5 left-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-electric text-white"><Icon className="h-7 w-7" /></span>
           </div>
         </div>
       </section>

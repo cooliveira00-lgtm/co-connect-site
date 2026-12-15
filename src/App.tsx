@@ -3,7 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
-import { BackToTop, ScrollProgress, useButtonRipple } from "@/components/fx/effects";
+import { BackToTop } from "@/components/fx/effects";
 import Home from "@/pages/Home";
 import About from "@/pages/About";
 import Services from "@/pages/Services";
@@ -24,13 +24,10 @@ function ScrollToTop() {
 }
 
 function PublicLayout() {
-  const { pathname } = useLocation();
-  useButtonRipple();
   return (
     <>
-      <ScrollProgress />
       <Header />
-      <main id="conteudo"><div key={pathname} className="page-enter"><Outlet /></div></main>
+      <main id="conteudo"><Outlet /></main>
       <Footer />
       <BackToTop />
       <WhatsAppFloat />

@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 import { NAV, SITE } from "@/lib/site";
 import { SERVICES } from "@/data/services";
 import { waLink } from "@/lib/whatsapp";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -18,11 +18,12 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Soluções profissionais em informática, infraestrutura tecnológica e segurança eletrónica para empresas e particulares em Angola.
+            Segurança eletrónica, informática e redes para empresas e particulares. Zango 4, Lado B, Luanda.
           </p>
           <div className="mt-6 flex gap-3">
             <SocialLink href={SITE.social.facebook} label="Facebook da C.O CONNECT"><FacebookIcon className="h-4 w-4" /></SocialLink>
             <SocialLink href={SITE.social.instagram} label="Instagram da C.O CONNECT"><InstagramIcon className="h-4 w-4" /></SocialLink>
+            <SocialLink href={SITE.social.tiktok} label="TikTok da C.O CONNECT"><TikTokIcon className="h-4 w-4" /></SocialLink>
             <SocialLink href={waLink()} label="WhatsApp da C.O CONNECT"><WhatsAppIcon className="h-4 w-4" /></SocialLink>
           </div>
         </div>

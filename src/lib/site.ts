@@ -17,6 +17,7 @@ export const SITE = {
     facebook: "https://www.facebook.com/profile.php?id=100070388355019",
     instagram: "https://www.instagram.com/co_connect",
     instagramHandle: "@co_connect",
+    tiktok: "https://www.tiktok.com/@coconnect1001",
   },
   /**
    * Logótipo oficial (versão horizontal, fundo azul-marinho), fornecido pela C.O CONNECT.

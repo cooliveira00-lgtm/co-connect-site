@@ -31,3 +31,12 @@ export function InstagramIcon({ className = "h-5 w-5" }: { className?: string })
     </svg>
   );
 }
+
+/** Ícone do TikTok (nota musical simplificada), usado apenas para identificar o canal. */
+export function TikTokIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M16.6 3c.4 2.3 1.9 3.9 4.2 4.1v3.1a7.6 7.6 0 0 1-4.1-1.3v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3h2.9Z" />
+    </svg>
+  );
+}

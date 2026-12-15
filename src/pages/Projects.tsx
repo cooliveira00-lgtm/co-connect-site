@@ -21,15 +21,15 @@ export default function Projects() {
   return (
     <>
       <Seo title="Projetos realizados" description="Projetos da C.O CONNECT em Angola: câmaras de vigilância, cercas elétricas, portões automáticos, biometria, bastidores de rede e UPS." />
-      <PageHero eyebrow="Projetos realizados" title="Tecnologia aplicada a resultados reais." intro="Instalações de segurança eletrónica, redes e energia realizadas pela nossa equipa." />
+      <PageHero eyebrow="Projetos realizados" title="Trabalhos feitos." intro="Instalações de segurança eletrónica, redes e energia feitas pela nossa equipa." />
       <section className="py-16 sm:py-24">
         <div className="container">
-          <SectionHeading eyebrow="No terreno" title="A nossa equipa em ação." intro="Fotografias reais de instalações de videovigilância e salas de monitorização feitas pela C.O CONNECT." />
+          <SectionHeading eyebrow="Fotografias" title="Do nosso trabalho." intro="Instalações de videovigilância e salas de monitorização feitas pela C.O CONNECT." />
           <div className="mt-10 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
             {REAL_PHOTOS.map((p, i) => (
               <Reveal key={p.caption} delay={(i % 3) * 70}>
                 <figure className="group relative break-inside-avoid overflow-hidden rounded-2xl bg-navy-900">
-                  <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="w-full object-cover" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 pt-10 text-xs font-medium text-white sm:text-sm">{p.caption}</figcaption>
                 </figure>
               </Reveal>
@@ -68,7 +68,7 @@ export default function Projects() {
                     <Reveal key={p.id} delay={(i % 3) * 70}>
                       <button type="button" onClick={() => setOpen({ project: p, i: 0 })} className="card group block w-full overflow-hidden text-left">
                         <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
-                          {cover && <img src={cover} alt={p.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />}
+                          {cover && <img src={cover} alt={p.title} loading="lazy" className="h-full w-full object-cover" />}
                           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-transparent" />
                           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy-950/70 px-2.5 py-1 text-xs text-white"><Images className="h-3.5 w-3.5" /> {p.images?.length ?? 0}</span>
                           <div className="absolute inset-x-0 bottom-0 p-5 text-white">

@@ -31,7 +31,7 @@ export default function Contacts() {
   return (
     <>
       <Seo title="Contactos e pedidos de orçamento" description="Contacte a C.O CONNECT em Luanda (Zango 4) pelo WhatsApp +244 951 056 009 ou peça um orçamento online para segurança eletrónica, informática e redes." />
-      <PageHero eyebrow="Contactos" title="Fale com a C.O CONNECT." intro="Estamos disponíveis para esclarecer dúvidas e preparar uma proposta adequada às suas necessidades.">
+      <PageHero eyebrow="Contactos" title="Fale com a C.O CONNECT." intro="Fale connosco pelo WhatsApp ou deixe o pedido no formulário. Estamos no Zango 4, Lado B, em Luanda.">
         <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp px-6 py-3.5"><WhatsAppIcon /> WhatsApp {SITE.whatsappDisplay}</a>
       </PageHero>
 
@@ -55,7 +55,7 @@ export default function Contacts() {
 
       <section id="orcamento" className="scroll-mt-24 bg-mist py-20 sm:py-24">
         <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeading eyebrow="Pedido de orçamento" title="Vamos encontrar a solução certa para si?" intro="Explique-nos as suas necessidades. A nossa equipa entrará em contacto para apresentar uma solução adequada." />
+          <SectionHeading eyebrow="Pedido de orçamento" title="Peça um orçamento." intro="Diga-nos o que precisa e onde. Respondemos pelo contacto que indicar." />
           <Reveal><div className="card p-6 sm:p-8"><QuoteForm key={defaultService} defaultService={defaultService} /></div></Reveal>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Contacts() {
       <section className="py-20 sm:py-24">
         <div className="container grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="Mensagem" title="Formulário de contacto" intro="Tem uma pergunta geral? Envie-nos uma mensagem." />
+            <SectionHeading eyebrow="Mensagem" title="Formulário de contacto" intro="Tem outra pergunta? Escreva-nos aqui." />
             <Reveal delay={100}><div className="card mt-8 p-6 sm:p-8"><ContactForm /></div></Reveal>
           </div>
           <Reveal delay={100}>

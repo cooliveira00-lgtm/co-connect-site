@@ -34,7 +34,7 @@ export default function Products() {
   return (
     <>
       <Seo title="Loja – equipamentos de segurança e informática" description="Câmaras de vigilância, DVR/NVR, controlo de acessos, videoporteiros, motores para portões, redes, computadores, UPS e acessórios em Angola. Consulte preços pelo WhatsApp." />
-      <PageHero eyebrow="Loja C.O CONNECT" title="Equipamentos para segurança e tecnologia." intro="Consulte os equipamentos que comercializamos e peça o preço ou um orçamento diretamente pelo WhatsApp." />
+      <PageHero eyebrow="Loja C.O CONNECT" title="Equipamentos à venda." intro="Câmaras, controlo de acessos, material de rede, UPS e outros equipamentos. Peça o preço pelo WhatsApp." />
 
       <section className="bg-mist py-12 sm:py-16">
         <div className="container">
@@ -84,7 +84,7 @@ function ProductCard({ product, category, index }: { product: ProductRow; catego
     <Reveal delay={(index % 4) * 60} className="h-full">
       <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
         <div className="relative aspect-square overflow-hidden bg-mist">
-          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4 transition duration-500 group-hover:scale-105" /> : <ProductPlaceholder category={category} />}
+          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4" /> : <ProductPlaceholder category={category} />}
           {category && <span className="absolute left-3 top-3 rounded-full bg-navy-950/85 px-3 py-1 text-[11px] font-medium text-white">{category}</span>}
         </div>
         <div className="flex flex-1 flex-col p-5">
@@ -110,7 +110,7 @@ function ProductPlaceholder({ category }: { category?: string }) {
     <div className="relative flex h-full items-center justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800">
       <div className="bg-grid absolute inset-0" />
       <div className="absolute h-40 w-40 rounded-full bg-electric/25 blur-3xl" />
-      <Icon strokeWidth={1.3} className="relative h-20 w-20 text-electric-400 transition duration-500 group-hover:scale-110" />
+      <Icon strokeWidth={1.3} className="relative h-20 w-20 text-electric-400" />
     </div>
   );
 }
