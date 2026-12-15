@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Cpu, HeartHandshake, Activity, CheckCircle2, MapPin, Phone, Headset } from "lucide-react";
 import hero from "@/assets/img/hero-technician.webp";
 import heroBanner from "@/assets/img/hero-banner.webp";
+import sobreFoto from "@/assets/img/sobre-equipamentos.webp";
 import { REAL_PHOTOS } from "@/data/realPhotos";
 import contract from "@/assets/img/contract-team.webp";
 import { Seo } from "@/components/Seo";
@@ -146,8 +147,11 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal variant="left" className="relative order-2 lg:order-1">
-            {/* Espaço reservado para fotografia (deixado em branco a pedido da C.O CONNECT). */}
-            <div aria-hidden="true" className="aspect-[4/4.2] w-full rounded-3xl border border-navy-950/[0.06] bg-mist" />
+            <TiltCard max={4} className="rounded-3xl">
+              <div className="overflow-hidden rounded-3xl border border-navy-950/[0.06] bg-mist shadow-[0_30px_60px_-30px_rgba(6,21,43,.45)]">
+                <img src={sobreFoto} alt="Técnico da C.O CONNECT com um gravador de vídeo e uma UPS, junto aos monitores de videovigilância" width={720} height={960} loading="lazy" className="aspect-[4/4.2] w-full object-cover object-[50%_35%] transition duration-700 hover:scale-[1.03]" />
+              </div>
+            </TiltCard>
             <div className="absolute -bottom-6 right-6 hidden rounded-2xl bg-navy-950 p-5 text-white shadow-glow sm:block">
               <p className="font-display text-sm font-bold uppercase tracking-wider text-electric-400">A nossa missão</p>
               <p className="mt-1 max-w-[16rem] text-sm text-mist-300">Melhorar a segurança, eficiência e continuidade das operações através da tecnologia.</p>
