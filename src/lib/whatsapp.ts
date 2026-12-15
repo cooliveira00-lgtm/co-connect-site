@@ -5,9 +5,12 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "cameras-de-vigilancia-cctv": "Olá, C.O CONNECT! Gostaria de solicitar um orçamento para instalação de câmaras de vigilância.",
   "controlo-de-acessos": "Olá, C.O CONNECT! Gostaria de solicitar um orçamento para um sistema de controlo de acessos.",
   "seguranca-perimetral": "Olá, C.O CONNECT! Gostaria de solicitar um orçamento para segurança perimetral (cerca elétrica / portão automático).",
-  "informatica-e-redes": "Olá, C.O CONNECT! Gostaria de obter informações sobre serviços de informática e redes.",
+  "informatica-e-redes": "Olá, C.O CONNECT! Gostaria de obter informações sobre redes e infraestrutura.",
   "solucoes-em-ups": "Olá, C.O CONNECT! Gostaria de obter informações sobre soluções em UPS.",
   "criacao-de-websites": "Olá, C.O CONNECT! Gostaria de solicitar uma proposta para desenvolvimento de um website profissional.",
+  "informatica-e-assistencia-tecnica": "Olá, C.O CONNECT! Gostaria de pedir assistência técnica informática (computadores, impressoras ou sistemas).",
+  "servidores-e-sistemas-empresariais": "Olá, C.O CONNECT! Gostaria de obter informações sobre servidores e sistemas para a minha empresa.",
+  empresas: "Olá, C.O CONNECT! Gostaria de pedir uma proposta comercial para a minha empresa.",
   "gestao-de-trafego": "Olá, C.O CONNECT! Gostaria de obter informações sobre gestão de tráfego e anúncios pagos para a minha empresa.",
   "consultoria-e-suporte-tecnico": "Olá, C.O CONNECT! Gostaria de obter informações sobre consultoria e suporte técnico.",
   assistencia: "Olá, C.O CONNECT! Tenho interesse num contrato de assistência técnica para a minha empresa.",
@@ -28,6 +31,11 @@ export function waLink(message?: string, phone: string = SITE.whatsappNumber): s
 
 export function waServiceLink(key?: string | null): string {
   return waLink((key && WHATSAPP_MESSAGES[key]) || WHATSAPP_MESSAGES.default);
+}
+
+/** Ligação de WhatsApp para o mercado de Portugal (contacto próprio, sem preços de Angola). */
+export function waPortugalLink(message = "Olá, C.O CONNECT! Escrevo de Portugal e gostaria de obter mais informações."): string {
+  return waLink(message, SITE.markets.portugal.whatsappNumber);
 }
 
 export function waProductLink(productName: string, kind: "preco" | "orcamento"): string {

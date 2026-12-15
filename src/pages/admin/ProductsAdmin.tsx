@@ -47,7 +47,7 @@ export default function ProductsAdmin() {
             <tbody className="divide-y divide-navy-950/5">
               {list.map((p) => (
                 <tr key={p.id}>
-                  <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-mist">{p.image_path ? <img src={publicMediaUrl(p.image_path)!} alt="" className="h-full w-full object-cover" /> : <Package className="h-5 w-5 text-mist-300" />}</div><span className="font-semibold">{p.name}{p.is_sample && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800">Modelo</span>}</span></div></td>
+                  <td className="px-4 py-3"><div className="flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-mist">{p.image_path ? <img src={publicMediaUrl(p.image_path)!} alt="" className="h-full w-full object-cover" /> : <Package className="h-5 w-5 text-mist-300" />}</div><span className="font-semibold">{p.name}{p.is_sample && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800">Modelo</span>}{p.featured && <span className="ml-2 rounded-full bg-electric/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-electric">Destaque</span>}{p.promo_price != null && <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-800">Promoção</span>}</span></div></td>
                   <td className="px-4 py-3">{catName.get(p.category_id ?? "") ?? "–"}</td>
                   <td className="px-4 py-3">{p.price != null ? formatKz(p.price) : "–"}{p.price != null && !p.show_price && <span className="block text-xs text-navy-900/50">oculto no site</span>}</td>
                   <td className="px-4 py-3">{AVAILABILITY_LABEL[p.availability]}</td>
@@ -66,7 +66,7 @@ export default function ProductsAdmin() {
 
 function ProductForm({ initial, cats, onCategoryAdded, onClose, onSaved }: { initial: Partial<ProductRow>; cats: CategoryRow[]; onCategoryAdded: (c: CategoryRow) => void; onClose: () => void; onSaved: () => void }) {
   const [newCat, setNewCat] = useState<string | null>(null); const [catBusy, setCatBusy] = useState(false);
-  const [v, setV] = useState({ name: initial.name ?? "", description: initial.description ?? "", category_id: initial.category_id ?? "", price: initial.price != null ? String(initial.price) : "", show_price: initial.show_price ?? false, availability: initial.availability ?? "consultar", active: initial.active ?? true, image_path: initial.image_path ?? null as string | null });
+  const [v, setV] = useState({ name: initial.name ?? "", description: initial.description ?? "", category_id: initial.category_id ?? "", price: initial.price != null ? String(initial.price) : "", show_price: initial.show_price ?? false, availability: initial.availability ?? "consultar", active: initial.active ?? true, image_path: initial.image_path ?? null as string | null, promo_price: initial.promo_price != null ? String(initial.promo_price) : "", featured: initial.featured ?? false });
   const [busy, setBusy] = useState(false); const [up, setUp] = useState(false); const [err, setErr] = useState<string | null>(null);
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((s) => ({ ...s, [k]: e.target.value }));
 
@@ -84,8 +84,11 @@ function ProductForm({ initial, cats, onCategoryAdded, onClose, onSaved }: { ini
     if (!v.name.trim()) return setErr("Indique o nome do produto.");
     const price = v.price.trim() ? Number(v.price.replace(/\s/g, "").replace(",", ".")) : null;
     if (price != null && (Number.isNaN(price) || price < 0)) return setErr("Preço inválido.");
+    const promo = v.promo_price.trim() ? Number(v.promo_price.replace(/\s/g, "").replace(",", ".")) : null;
+    if (promo != null && (Number.isNaN(promo) || promo < 0)) return setErr("Preço promocional inválido.");
+    if (promo != null && (price == null || promo >= price)) return setErr("O preço promocional tem de ser menor do que o preço normal.");
     setBusy(true); setErr(null);
-    const payload = { is_sample: false, name: v.name.trim(), description: v.description.trim() || null, category_id: v.category_id || null, price, show_price: v.show_price && price != null, availability: v.availability, active: v.active, image_path: v.image_path };
+    const payload = { is_sample: false, name: v.name.trim(), description: v.description.trim() || null, category_id: v.category_id || null, price, show_price: v.show_price && price != null, availability: v.availability, active: v.active, image_path: v.image_path, promo_price: promo, featured: v.featured };
     const { error } = initial.id ? await supabase!.from("products").update(payload).eq("id", initial.id) : await supabase!.from("products").insert(payload);
     setBusy(false);
     if (error) return setErr(error.message);
@@ -112,7 +115,9 @@ function ProductForm({ initial, cats, onCategoryAdded, onClose, onSaved }: { ini
         </div>
         <label><span className="label">Disponibilidade</span><select className="input" value={v.availability} onChange={set("availability")}>{Object.entries(AVAILABILITY_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
         <label><span className="label">Preço (Kz)</span><input className="input" inputMode="decimal" value={v.price} onChange={set("price")} placeholder="Deixe vazio se não aplicável" /></label>
-        <div className="flex flex-col justify-end gap-3 pb-1">
+        <label><span className="label">Preço promocional (Kz)</span><input className="input" inputMode="decimal" value={v.promo_price} onChange={set("promo_price")} placeholder="Opcional: só se houver promoção" /></label>
+        <div className="flex flex-col justify-end gap-3 pb-1 sm:col-span-2 sm:flex-row sm:flex-wrap sm:gap-6">
+          <Toggle checked={v.featured} onChange={(b) => setV((s) => ({ ...s, featured: b }))} label="Mostrar nos destaques da página inicial" />
           <Toggle checked={v.show_price} onChange={(b) => setV((s) => ({ ...s, show_price: b }))} label="Mostrar preço no site" />
           <Toggle checked={v.active} onChange={(b) => setV((s) => ({ ...s, active: b }))} label="Visível no site" />
         </div>

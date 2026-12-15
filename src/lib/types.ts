@@ -46,6 +46,10 @@ export interface ProductRow {
   availability: "consultar" | "disponivel" | "sob_encomenda" | "indisponivel";
   active: boolean;
   is_sample?: boolean;
+  /** Preço promocional (opcional, definido no painel). */
+  promo_price?: number | null;
+  /** Mostrar nos destaques da página inicial. */
+  featured?: boolean;
   created_at: string;
 }
 

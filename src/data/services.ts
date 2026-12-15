@@ -6,9 +6,11 @@ import ups from "@/assets/img/service-ups.webp";
 import websites from "@/assets/img/service-websites.webp";
 import consulting from "@/assets/img/service-consulting.webp";
 import traffic from "@/assets/img/service-traffic.webp";
+import servers from "@/assets/img/service-servers.webp";
+import itSupport from "@/assets/img/service-it-support.webp";
 import type { ServiceRow } from "@/lib/types";
 
-export type IconKey = "cctv" | "access" | "perimeter" | "network" | "ups" | "web" | "traffic" | "support";
+export type IconKey = "cctv" | "access" | "perimeter" | "network" | "ups" | "web" | "traffic" | "support" | "it" | "server";
 
 export type Service = Omit<ServiceRow, "id" | "image_path" | "active"> & { image: string; icon: IconKey };
 
@@ -38,15 +40,31 @@ export const SERVICES: Service[] = [
     image: perimeter, image_alt: "Muro com cerca elétrica e portão automatizado numa propriedade",
   },
   {
-    slug: "informatica-e-redes", number: "04", icon: "network", sort_order: 4,
-    title: "Informática e redes",
-    short: "Redes LAN e Wi-Fi, cablagem estruturada e servidores.",
-    description: "Implementação, gestão e manutenção de infraestruturas informáticas para garantir conectividade e produtividade.",
-    solutions: ["Instalação e configuração de redes LAN", "Redes Wi-Fi empresariais", "Cablagem estruturada", "Configuração de routers e switches", "Servidores e sistemas informáticos", "Manutenção de computadores", "Gestão de redes corporativas"],
-    image: network, image_alt: "Técnico a organizar um bastidor de rede com switches e cabos estruturados",
+    slug: "informatica-e-assistencia-tecnica", number: "04", icon: "it", sort_order: 4,
+    title: "Informática e assistência técnica",
+    short: "Manutenção, reparação e configuração de computadores e impressoras.",
+    description: "Assistência a computadores, impressoras e sistemas, para particulares e empresas.",
+    solutions: ["Manutenção de computadores", "Instalação e configuração de sistemas", "Reparação e diagnóstico", "Configuração de impressoras", "Suporte técnico empresarial"],
+    image: itSupport, image_alt: "Ilustração de computador portátil com ferramenta de manutenção",
   },
   {
-    slug: "solucoes-em-ups", number: "05", icon: "ups", sort_order: 5,
+    slug: "informatica-e-redes", number: "05", icon: "network", sort_order: 5,
+    title: "Redes e infraestrutura",
+    short: "Redes estruturadas, Wi-Fi empresarial, routers, switches e servidores.",
+    description: "Instalação e configuração de redes para escritórios e empresas, da cablagem à configuração dos equipamentos.",
+    solutions: ["Instalação de redes estruturadas", "Configuração de routers e switches", "Redes Wi-Fi empresariais", "VLANs e segmentação de redes", "Redes cliente-servidor", "Configuração e administração de servidores"],
+    image: network, image_alt: "Painel de ligações de rede com cabos estruturados",
+  },
+  {
+    slug: "servidores-e-sistemas-empresariais", number: "06", icon: "server", sort_order: 6,
+    title: "Servidores e sistemas empresariais",
+    short: "Windows Server, Active Directory, permissões e cópias de segurança.",
+    description: "Instalação e administração de servidores e da infraestrutura informática das empresas.",
+    solutions: ["Windows Server", "Administração de utilizadores e permissões", "Active Directory", "Gestão de infraestrutura informática", "Consultoria tecnológica", "Backup e recuperação de dados"],
+    image: servers, image_alt: "Ilustração de bastidor de servidores",
+  },
+  {
+    slug: "solucoes-em-ups", number: "07", icon: "ups", sort_order: 7,
     title: "Soluções em UPS",
     short: "Alimentação ininterrupta para proteger equipamentos e operações.",
     description: "Proteção dos equipamentos e continuidade das operações através de sistemas de alimentação ininterrupta.",
@@ -54,7 +72,7 @@ export const SERVICES: Service[] = [
     image: ups, image_alt: "Equipamentos UPS profissionais instalados numa sala técnica",
   },
   {
-    slug: "criacao-de-websites", number: "06", icon: "web", sort_order: 6,
+    slug: "criacao-de-websites", number: "09", icon: "web", sort_order: 9,
     title: "Criação de websites",
     short: "Websites modernos para empresas, lojas e empreendedores.",
     description: "Desenvolvimento de websites modernos e profissionais para empresas, lojas e empreendedores que pretendem fortalecer a sua presença digital.",
@@ -62,7 +80,7 @@ export const SERVICES: Service[] = [
     image: websites, image_alt: "Computador a apresentar um website empresarial profissional",
   },
   {
-    slug: "consultoria-e-suporte-tecnico", number: "07", icon: "support", sort_order: 7,
+    slug: "consultoria-e-suporte-tecnico", number: "08", icon: "support", sort_order: 8,
     title: "Consultoria e suporte técnico",
     short: "Diagnóstico, planeamento e acompanhamento tecnológico.",
     description: "Acompanhamento especializado para empresas que precisam de melhorar a sua infraestrutura tecnológica.",
@@ -70,7 +88,7 @@ export const SERVICES: Service[] = [
     image: consulting, image_alt: "Profissionais de informática a analisar a infraestrutura de uma empresa",
   },
   {
-    slug: "gestao-de-trafego", number: "08", icon: "traffic", sort_order: 8,
+    slug: "gestao-de-trafego", number: "10", icon: "traffic", sort_order: 10,
     title: "Gestão de tráfego",
     short: "Anúncios pagos nas redes sociais e na internet para chegar a mais clientes.",
     description: "Planeamento e gestão de campanhas de anúncios pagos para dar mais visibilidade à sua empresa e levar clientes até ao seu WhatsApp, website ou loja.",
@@ -78,6 +96,8 @@ export const SERVICES: Service[] = [
     image: traffic, image_alt: "Gráfico de crescimento a ilustrar a gestão de campanhas de anúncios",
   },
 ];
+
+SERVICES.sort((a, b) => a.sort_order - b.sort_order);
 
 export const SERVICE_OPTIONS = [...SERVICES.map((s) => s.title), "Contrato de assistência técnica", "Fornecimento de equipamentos", "Outro"];
 

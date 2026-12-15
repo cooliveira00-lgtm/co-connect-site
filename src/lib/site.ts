@@ -1,7 +1,8 @@
 import logoHorizontal from "@/assets/logo-horizontal.webp";
 
 /**
- * Dados institucionais CONFIRMADOS da C.O CONNECT (Angola).
+ * Dados institucionais CONFIRMADOS da C.O CONNECT. O mercado principal é Angola; Portugal tem
+ * apenas contacto próprio. Nunca misturar contactos, preços ou condições dos dois mercados.
  * Não adicionar aqui contactos, moradas ou horários que não tenham sido confirmados pelo fundador.
  */
 export const SITE = {
@@ -13,11 +14,18 @@ export const SITE = {
   whatsappNumber: "244951056009",
   whatsappDisplay: "+244 951 056 009",
   location: "Zango 4, Lado B, Luanda, Angola",
+  email: "co.connect1001@gmail.com",
+  /** Contactos por mercado (confirmados pelo fundador). */
+  markets: {
+    angola: { label: "Angola", flag: "🇦🇴", whatsappNumber: "244951056009", whatsappDisplay: "+244 951 056 009" },
+    portugal: { label: "Portugal", flag: "🇵🇹", whatsappNumber: "351911055388", whatsappDisplay: "+351 911 055 388" },
+  },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=100070388355019",
     instagram: "https://www.instagram.com/co_connect",
     instagramHandle: "@co_connect",
     tiktok: "https://www.tiktok.com/@coconnect1001",
+    tiktokHandle: "@COCONNECT1001",
   },
   /**
    * Logótipo oficial (versão horizontal, fundo azul-marinho), fornecido pela C.O CONNECT.

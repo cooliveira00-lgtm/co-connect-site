@@ -1,8 +1,8 @@
-import { Cctv, Fingerprint, Fence, Network, BatteryCharging, MonitorSmartphone, Headset, TrendingUp, type LucideIcon } from "lucide-react";
+import { Cctv, Fingerprint, Fence, Network, BatteryCharging, MonitorSmartphone, Headset, TrendingUp, Laptop, Server, type LucideIcon } from "lucide-react";
 import type { IconKey } from "@/data/services";
 
 export const SERVICE_ICONS: Record<IconKey, LucideIcon> = {
-  cctv: Cctv, access: Fingerprint, perimeter: Fence, network: Network, ups: BatteryCharging, web: MonitorSmartphone, traffic: TrendingUp, support: Headset,
+  cctv: Cctv, access: Fingerprint, perimeter: Fence, network: Network, ups: BatteryCharging, web: MonitorSmartphone, traffic: TrendingUp, support: Headset, it: Laptop, server: Server,
 };
 
 /** Ícone oficial do WhatsApp (marca registada da Meta), usado apenas para identificar o canal. */

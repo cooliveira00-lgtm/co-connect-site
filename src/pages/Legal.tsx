@@ -3,13 +3,13 @@ import { PageHero } from "@/components/ui/Section";
 import { SITE } from "@/lib/site";
 import { waLink } from "@/lib/whatsapp";
 
-type Kind = "privacidade" | "termos" | "cookies";
+type Kind = "privacidade" | "termos" | "cookies" | "devolucoes";
 
 const CONTENT: Record<Kind, { title: string; sections: [string, string][] }> = {
   privacidade: {
     title: "Política de privacidade",
     sections: [
-      ["Responsável", `${SITE.legalName}, ${SITE.location}. Contacto: WhatsApp ${SITE.whatsappDisplay}.`],
+      ["Responsável", `${SITE.legalName}, ${SITE.location}. Contacto: WhatsApp ${SITE.whatsappDisplay} ou email ${SITE.email}.`],
       ["Dados recolhidos", "Recolhemos apenas os dados que nos envia nos formulários do website: nome, empresa, telefone, email, localização, serviço pretendido e a descrição do pedido."],
       ["Finalidade", "Os dados são usados exclusivamente para responder ao seu pedido de contacto, orçamento ou proposta de assistência técnica, e para o acompanhamento comercial desse pedido."],
       ["Partilha", "Não vendemos nem cedemos os seus dados a terceiros. Os dados são guardados num serviço de base de dados (Supabase) com acesso restrito a administradores autorizados da C.O CONNECT."],
@@ -33,7 +33,15 @@ const CONTENT: Record<Kind, { title: string; sections: [string, string][] }> = {
     sections: [
       ["O que usamos", "Este website não usa cookies de publicidade nem de rastreamento de terceiros."],
       ["Armazenamento técnico", "A área de administração usa armazenamento local do navegador para manter a sessão dos administradores autenticados. Os visitantes do website público não precisam de iniciar sessão."],
-      ["Serviços externos", "Ao abrir o WhatsApp, o Facebook, o Instagram ou um mapa incorporado, esses serviços podem usar os seus próprios cookies, de acordo com as respetivas políticas."],
+      ["Serviços externos", "Ao abrir o WhatsApp, o Facebook, o TikTok ou um mapa incorporado, esses serviços podem usar os seus próprios cookies, de acordo com as respetivas políticas."],
+    ],
+  },
+  devolucoes: {
+    title: "Política de devoluções",
+    sections: [
+      ["Condições", "As condições de troca e devolução de cada equipamento (prazo, estado do produto e garantia) são indicadas no momento da compra ou no orçamento."],
+      ["Como pedir uma troca ou devolução", "Contacte-nos pelo WhatsApp ou por email, com o nome do produto e a data da compra. Indicamos os passos seguintes."],
+      ["Equipamento instalado pela C.O CONNECT", "Para equipamentos instalados pela nossa equipa, a assistência é a combinada no orçamento ou no contrato de assistência técnica."],
     ],
   },
 };

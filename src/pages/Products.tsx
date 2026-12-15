@@ -1,136 +1,128 @@
-import { useMemo, useState } from "react";
-import { Search, PackageSearch, Package, MessageCircleQuestion, Cctv, HardDrive, Fingerprint, DoorOpen, Cog, Cable, Router, Monitor, BatteryCharging, Keyboard, type LucideIcon } from "lucide-react";
+import { useMemo } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Search, PackageSearch, Package, X, SlidersHorizontal } from "lucide-react";
 import { Seo } from "@/components/Seo";
-import { PageHero } from "@/components/ui/Section";
-import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { CtaBand } from "@/components/blocks";
+import { ProductCard } from "@/components/shop/ProductCard";
 import { useCategories, usePublicProducts } from "@/lib/usePublicData";
-import { publicMediaUrl } from "@/lib/supabase";
-import { waLink, waProductLink } from "@/lib/whatsapp";
+import { waLink } from "@/lib/whatsapp";
 import { PRODUCT_CATEGORIES } from "@/data/services";
-import { AVAILABILITY_LABEL, type ProductRow } from "@/lib/types";
+import { SHOP_CATEGORIES, SHOP_SECTIONS, categoryNameOf, findGroup, hasPromo, inGroup } from "@/data/shop";
+import type { CategoryRow } from "@/lib/types";
 
-export const formatKz = (n: number) => new Intl.NumberFormat("pt-AO", { style: "currency", currency: "AOA", maximumFractionDigits: 0 }).format(n);
+export { formatKz } from "@/components/shop/ProductCard";
 
 export default function Products() {
   const products = usePublicProducts();
   const categories = useCategories();
-  const [cat, setCat] = useState<string>("all");
-  const [q, setQ] = useState("");
+  const [params, setParams] = useSearchParams();
+  const q = params.get("q") ?? "";
+  const cat = params.get("categoria");
+  const group = findGroup(params.get("grupo"));
+  const promoOnly = params.get("promocoes") === "1";
 
-  const catName = useMemo(() => new Map(categories.data.length ? categories.data.map((c) => [c.id, c.name]) : PRODUCT_CATEGORIES.map((n) => [n, n])), [categories.data]);
-  const catList = categories.data.length ? categories.data.map((c) => ({ id: c.id, name: c.name })) : PRODUCT_CATEGORIES.map((n) => ({ id: n, name: n }));
+  // Sem base de dados (pré-visualização), as categorias vêm da lista base.
+  const cats: CategoryRow[] = useMemo(
+    () => categories.data.length ? categories.data : (products.data.some((p) => p.id.startsWith("amostra-")) ? PRODUCT_CATEGORIES.map((n, i) => ({ id: n, name: n, slug: n, sort_order: i })) : []),
+    [categories.data, products.data],
+  );
+  const set = (k: string, v: string | null) => {
+    const next = new URLSearchParams(params);
+    if (v) next.set(k, v); else next.delete(k);
+    if (k === "grupo") next.delete("categoria");
+    if (k === "categoria") next.delete("grupo");
+    setParams(next, { replace: true });
+  };
 
   const filtered = products.data.filter((p) => {
-    if (cat !== "all" && p.category_id !== cat) return false;
+    if (group && !inGroup(p, group, cats)) return false;
+    if (cat && p.category_id !== cat) return false;
+    if (promoOnly && !hasPromo(p)) return false;
     const t = q.trim().toLowerCase();
     if (!t) return true;
-    return [p.name, p.description ?? "", catName.get(p.category_id ?? "") ?? ""].some((s) => s.toLowerCase().includes(t));
+    return [p.name, p.description ?? "", categoryNameOf(p, cats)].some((s) => s.toLowerCase().includes(t));
   });
-
-  const hasProducts = products.data.length > 0;
+  const promoCount = products.data.filter(hasPromo).length;
+  const title = promoOnly ? "Promoções" : group?.title ?? cats.find((c) => c.id === cat)?.name ?? "Loja";
+  const anyFilter = Boolean(q || cat || group || promoOnly);
 
   return (
     <>
-      <Seo title="Loja – equipamentos de segurança e informática" description="Câmaras de vigilância, DVR/NVR, controlo de acessos, videoporteiros, motores para portões, redes, computadores, UPS e acessórios em Angola. Consulte preços pelo WhatsApp." />
-      <PageHero eyebrow="Loja C.O CONNECT" title="Equipamentos à venda." intro="Câmaras, controlo de acessos, material de rede, UPS e outros equipamentos. Peça o preço pelo WhatsApp." />
+      <Seo title={title === "Loja" ? "Loja – equipamentos de informática, segurança eletrónica e redes" : `${title} – Loja`} description="Câmaras de vigilância, DVR/NVR, controlo de acessos, videoporteiros, motores para portões, redes, computadores, UPS e acessórios em Angola. Peça o preço ou um orçamento pelo WhatsApp." />
 
-      <section className="bg-mist py-12 sm:py-16">
-        <div className="container">
-          <div className="card flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center">
-            <label className="relative flex-1">
-              <span className="sr-only">Pesquisar produtos</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-mist-300" />
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar produtos…" className="input pl-11" disabled={!hasProducts} />
-            </label>
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin] lg:max-w-[60%]" role="tablist" aria-label="Filtrar por categoria">
-              {[{ id: "all", name: "Todos" }, ...catList].map((c) => (
-                <button key={c.id} role="tab" aria-selected={cat === c.id} disabled={!hasProducts && c.id !== "all"} onClick={() => setCat(c.id)}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition disabled:opacity-50 ${cat === c.id ? "border-electric bg-electric text-white" : "border-navy-950/10 bg-white text-navy-900 hover:border-electric/50"}`}>
-                  {c.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {products.loading ? (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-80 animate-pulse rounded-2xl bg-white" />)}</div>
-          ) : !hasProducts ? (
-            <EmptyCatalog categories={catList.map((c) => c.name)} />
-          ) : filtered.length === 0 ? (
-            <div className="mt-16 text-center text-navy-900/60"><PackageSearch className="mx-auto h-10 w-10" /><p className="mt-3">Nenhum produto corresponde à pesquisa.</p></div>
-          ) : (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((p, i) => <ProductCard key={p.id} product={p} category={catName.get(p.category_id ?? "")} index={i} />)}
-            </div>
-          )}
+      <section className="border-b border-navy-950/[0.06] bg-gradient-to-b from-[#eef4fb] to-white">
+        <div className="container py-8 sm:py-10">
+          <nav aria-label="Caminho" className="text-xs text-navy-900/55"><Link to="/" className="hover:text-electric">Início</Link> / <Link to="/loja" className="hover:text-electric">Loja</Link>{title !== "Loja" && <> / <span className="text-navy-900">{title}</span></>}</nav>
+          <h1 className="mt-2 font-display text-3xl font-extrabold text-navy-950 sm:text-4xl">{title}</h1>
+          <p className="mt-2 max-w-2xl text-navy-900/70">{group?.text ?? "Equipamentos de informática, segurança eletrónica e redes. Peça o preço ou um orçamento pelo WhatsApp."}</p>
+          <label className="relative mt-6 block max-w-xl">
+            <span className="sr-only">Pesquisar produtos</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-900/40" />
+            <input type="search" value={q} onChange={(e) => set("q", e.target.value || null)} placeholder="Pesquisar produtos…" className="input pl-11" />
+          </label>
         </div>
       </section>
-      <CtaBand title="Não encontrou o que procura?" text="Diga-nos que equipamento precisa. Ajudamos a escolher a solução adequada." />
+
+      <section className="bg-white py-10 sm:py-12">
+        <div className="container grid gap-8 lg:grid-cols-[250px_1fr]">
+          {/* Filtros */}
+          <aside aria-label="Filtros" className="min-w-0 lg:sticky lg:top-32 lg:self-start">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-navy-950"><SlidersHorizontal className="h-4 w-4" /> Filtrar</p>
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+              <FilterButton active={!anyFilter || (!group && !cat && !promoOnly)} onClick={() => setParams(q ? { q } : {}, { replace: true })}>Todos os produtos</FilterButton>
+              {promoCount > 0 && <FilterButton active={promoOnly} onClick={() => set("promocoes", promoOnly ? null : "1")}>Promoções ({promoCount})</FilterButton>}
+              <p className="hidden pt-3 text-[11px] font-semibold uppercase tracking-wider text-navy-900/45 lg:block">Áreas</p>
+              {SHOP_SECTIONS.map((g) => <FilterButton key={g.slug} active={group?.slug === g.slug} onClick={() => set("grupo", group?.slug === g.slug ? null : g.slug)}>{g.title}</FilterButton>)}
+              <p className="hidden pt-3 text-[11px] font-semibold uppercase tracking-wider text-navy-900/45 lg:block">Categorias</p>
+              {SHOP_CATEGORIES.slice(1).map((g) => <FilterButton key={g.slug} active={group?.slug === g.slug} onClick={() => set("grupo", group?.slug === g.slug ? null : g.slug)}>{g.title}</FilterButton>)}
+              {cats.length > 0 && <p className="hidden pt-3 text-[11px] font-semibold uppercase tracking-wider text-navy-900/45 lg:block">Tipos de produto</p>}
+              {cats.map((c) => <FilterButton key={c.id} active={cat === c.id} onClick={() => set("categoria", cat === c.id ? null : c.id)}>{c.name}</FilterButton>)}
+            </div>
+          </aside>
+
+          {/* Produtos */}
+          <div className="min-w-0">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm text-navy-900/60">
+              <span>{products.loading ? "A carregar…" : `${filtered.length} ${filtered.length === 1 ? "produto" : "produtos"}`}</span>
+              {anyFilter && <button type="button" onClick={() => setParams({}, { replace: true })} className="inline-flex items-center gap-1 font-medium text-electric hover:underline"><X className="h-4 w-4" /> Limpar filtros</button>}
+            </div>
+            {products.loading ? (
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-96 animate-pulse rounded-2xl bg-mist" />)}</div>
+            ) : products.data.length === 0 ? (
+              <EmptyState title="Catálogo em atualização" text="Estamos a preparar o catálogo online. Diga-nos que equipamento procura e respondemos pelo WhatsApp." />
+            ) : filtered.length === 0 ? (
+              <EmptyState icon="search" title={promoOnly ? "Sem promoções de momento" : "Ainda não há produtos aqui"} text={`Peça-nos ${group ? `equipamento de ${group.title.toLowerCase()}` : "o que procura"} pelo WhatsApp: indicamos o que temos disponível.`} />
+            ) : (
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {filtered.map((p) => <ProductCard key={p.id} product={p} category={categoryNameOf(p, cats)} />)}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+      <CtaBand title="Não encontrou o que procura?" text="Diga-nos que equipamento precisa. Ajudamos a escolher e indicamos o que temos disponível." />
     </>
   );
 }
 
-const CATEGORY_ICONS: [RegExp, LucideIcon][] = [
-  [/câmara/i, Cctv], [/gravador|dvr|nvr/i, HardDrive], [/acesso/i, Fingerprint], [/videoporteiro/i, DoorOpen], [/motor|port[ãa]o/i, Cog],
-  [/router|switch/i, Router], [/rede/i, Cable], [/computador/i, Monitor], [/ups|bateria/i, BatteryCharging], [/acess[óo]rio/i, Keyboard],
-];
-const iconFor = (category?: string): LucideIcon => CATEGORY_ICONS.find(([re]) => re.test(category ?? ""))?.[1] ?? Package;
-
-function ProductCard({ product, category, index }: { product: ProductRow; category?: string; index: number }) {
-  const img = publicMediaUrl(product.image_path);
+function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <Reveal delay={(index % 4) * 60} className="h-full">
-      <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-1">
-        <div className="relative aspect-square overflow-hidden bg-mist">
-          {img ? <img src={img} alt={product.name} loading="lazy" className="h-full w-full object-contain p-4" /> : <ProductPlaceholder category={category} />}
-          {category && <span className="absolute left-3 top-3 rounded-full bg-navy-950/85 px-3 py-1 text-[11px] font-medium text-white">{category}</span>}
-        </div>
-        <div className="flex flex-1 flex-col p-5">
-          <h3 className="font-display text-lg font-bold leading-snug">{product.name}</h3>
-          {product.description && <p className="mt-2 line-clamp-3 flex-1 text-sm text-navy-900/70">{product.description}</p>}
-          <div className="mt-3 flex items-center justify-between text-xs">
-            <span className="text-navy-900/55">{AVAILABILITY_LABEL[product.availability]}</span>
-            {product.show_price && product.price != null && <span className="font-display text-base font-bold text-electric">{formatKz(product.price)}</span>}
-          </div>
-          <div className="mt-4 grid gap-2">
-            <a href={waProductLink(product.name, "preco")} target="_blank" rel="noopener noreferrer" className="btn-outline py-2.5 text-xs"><MessageCircleQuestion className="h-4 w-4" /> Consultar preço</a>
-            <a href={waProductLink(product.name, "orcamento")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp py-2.5 text-xs"><WhatsAppIcon className="h-4 w-4" /> Orçamento pelo WhatsApp</a>
-          </div>
-        </div>
-      </article>
-    </Reveal>
+    <button type="button" onClick={onClick} aria-pressed={active}
+      className={`shrink-0 rounded-full border px-3.5 py-1.5 text-left text-sm transition lg:rounded-lg lg:border-transparent lg:px-3 lg:py-2 ${active ? "border-electric bg-electric text-white lg:bg-electric/10 lg:text-electric lg:font-semibold" : "border-navy-950/10 text-navy-900/80 hover:text-electric lg:hover:bg-mist"}`}>
+      {children}
+    </button>
   );
 }
 
-function ProductPlaceholder({ category }: { category?: string }) {
-  const Icon = iconFor(category);
+function EmptyState({ title, text, icon }: { title: string; text: string; icon?: "search" }) {
+  const I = icon === "search" ? PackageSearch : Package;
   return (
-    <div className="relative flex h-full items-center justify-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800">
-      <div className="bg-grid absolute inset-0" />
-      <div className="absolute h-40 w-40 rounded-full bg-electric/25 blur-3xl" />
-      <Icon strokeWidth={1.3} className="relative h-20 w-20 text-electric-400" />
-    </div>
-  );
-}
-
-function EmptyCatalog({ categories }: { categories: string[] }) {
-  return (
-    <div className="mt-10">
-      <div className="rounded-2xl border border-dashed border-navy-950/15 bg-white p-8 text-center">
-        <Package className="mx-auto h-10 w-10 text-electric" />
-        <h2 className="mt-4 font-display text-xl font-bold">Catálogo em atualização</h2>
-        <p className="mx-auto mt-2 max-w-lg text-navy-900/65">Estamos a preparar o catálogo online. Entretanto, escolha a categoria e peça informações pelo WhatsApp.</p>
-      </div>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {categories.map((c) => (
-          <a key={c} href={waLink(`Olá, C.O CONNECT! Gostaria de informações sobre: ${c}.`)} target="_blank" rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-2 rounded-xl border border-navy-950/10 bg-white px-4 py-3.5 text-sm font-medium transition hover:border-[#1FAF54]">
-            {c} <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#1FAF54] opacity-60 group-hover:opacity-100" />
-          </a>
-        ))}
-      </div>
+    <div className="rounded-2xl border border-dashed border-navy-950/15 bg-mist/50 p-10 text-center">
+      <I className="mx-auto h-10 w-10 text-electric" />
+      <h2 className="mt-4 font-display text-xl font-bold">{title}</h2>
+      <p className="mx-auto mt-2 max-w-md text-navy-900/65">{text}</p>
+      <a href={waLink("Olá, C.O CONNECT! Gostaria de saber se têm o seguinte equipamento: ")} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6"><WhatsAppIcon /> Perguntar pelo WhatsApp</a>
     </div>
   );
 }

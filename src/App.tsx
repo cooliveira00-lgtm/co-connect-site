@@ -10,6 +10,7 @@ import Services from "@/pages/Services";
 import ServiceDetail from "@/pages/ServiceDetail";
 import Assistance from "@/pages/Assistance";
 import Products from "@/pages/Products";
+import ProductDetail from "@/pages/ProductDetail";
 import Projects from "@/pages/Projects";
 import Contacts from "@/pages/Contacts";
 import Legal from "@/pages/Legal";
@@ -47,12 +48,14 @@ export default function App() {
           <Route path="servicos/:slug" element={<ServiceDetail />} />
           <Route path="assistencia-tecnica" element={<Assistance />} />
           <Route path="loja" element={<Products />} />
+          <Route path="loja/produto/:id" element={<ProductDetail />} />
           <Route path="produtos" element={<Navigate to="/loja" replace />} />
           <Route path="projetos" element={<Projects />} />
           <Route path="contactos" element={<Contacts />} />
           <Route path="privacidade" element={<Legal kind="privacidade" />} />
           <Route path="termos" element={<Legal kind="termos" />} />
           <Route path="cookies" element={<Legal kind="cookies" />} />
+          <Route path="devolucoes" element={<Legal kind="devolucoes" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="admin/*" element={<Suspense fallback={<div className="min-h-screen bg-navy-950" />}><Admin /></Suspense>} />
