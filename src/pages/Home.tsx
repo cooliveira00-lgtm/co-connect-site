@@ -11,7 +11,8 @@ import { TRUST_ITEMS, WhyUs } from "@/components/blocks";
 import { ServiceExplorer } from "@/components/ServiceExplorer";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { NetworkCanvas } from "@/components/fx/NetworkCanvas";
-import { Marquee, TiltCard, spotlightMove } from "@/components/fx/effects";
+import { CountUp, Marquee, TiltCard, spotlightMove } from "@/components/fx/effects";
+import { useCategories, usePublicProducts } from "@/lib/usePublicData";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { useServices } from "@/lib/useServices";
 import { waLink, waServiceLink } from "@/lib/whatsapp";
@@ -100,10 +101,12 @@ export default function Home() {
         </div>
       </section>
 
+      <SiteNumbers services={services.length} />
+
       {/* SOBRE */}
       <section className="py-20 sm:py-28">
         <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="relative order-2 lg:order-1">
+          <Reveal variant="left" className="relative order-2 lg:order-1">
             {/* Espaço reservado para fotografia (deixado em branco a pedido da C.O CONNECT). */}
             <div aria-hidden="true" className="aspect-[4/4.2] w-full rounded-3xl border border-navy-950/[0.06] bg-mist" />
             <div className="absolute -bottom-6 right-6 hidden rounded-2xl bg-navy-950 p-5 text-white shadow-glow sm:block">
@@ -158,7 +161,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {REAL_PHOTOS.slice(0, 4).map((p, i) => (
-              <Reveal key={p.caption} delay={i * 70}>
+              <Reveal key={p.caption} delay={i * 90} variant="zoom">
                 <figure className="group relative overflow-hidden rounded-2xl bg-navy-900">
                   <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 pt-10 text-xs font-medium text-white sm:text-sm">{p.caption}</figcaption>
@@ -215,7 +218,7 @@ export function ContractHighlight({ image }: { image: string }) {
             </div>
           </Reveal>
         </div>
-        <Reveal delay={150} className="relative">
+        <Reveal delay={150} variant="right" className="relative">
           <img src={image} alt="Equipa técnica a monitorizar sistemas de uma empresa numa sala de controlo" loading="lazy" width={1400} height={906} className="aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover" />
           <div className="card-dark absolute -bottom-6 left-4 right-4 flex items-center gap-4 bg-navy-950/90 p-4 sm:left-auto sm:right-6 sm:w-80">
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric/20 text-electric-400"><Activity className="h-5 w-5" /></span>
@@ -223,6 +226,36 @@ export function ContractHighlight({ image }: { image: string }) {
           </div>
           <CircuitLines className="pointer-events-none absolute -right-10 -top-10 w-64 text-electric-500/25" />
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Números reais do próprio site (serviços, categorias e artigos publicados na Loja). Sem dados, o número não aparece. */
+function SiteNumbers({ services }: { services: number }) {
+  const cats = useCategories();
+  const products = usePublicProducts();
+  const items = [
+    { value: services, label: "Áreas de serviço", hint: "da instalação à manutenção", to: "/servicos" },
+    { value: cats.data.length, label: "Categorias na Loja", hint: "equipamentos de segurança e informática", to: "/loja" },
+    { value: products.data.length, label: "Artigos no catálogo", hint: "peça informações pelo WhatsApp", to: "/loja" },
+  ].filter((i) => i.value > 0);
+  if (!items.length) return null;
+  return (
+    <section aria-label="A C.O CONNECT em números" className="relative z-10 -mt-px bg-navy-950 pb-14 pt-2 text-white">
+      <div className={`container grid gap-4 ${items.length === 3 ? "sm:grid-cols-3" : items.length === 2 ? "sm:grid-cols-2" : ""}`}>
+        {items.map((it, i) => (
+          <Reveal key={it.label} delay={i * 120} variant="zoom">
+            <Link to={it.to} className="group glass flex items-center gap-4 rounded-2xl px-5 py-4 transition duration-300 hover:-translate-y-1 hover:border-electric-500/50 hover:bg-white/10">
+              <span className="min-w-[2.4ch] text-center font-display text-4xl font-extrabold text-electric-400 sm:text-5xl"><CountUp value={it.value} /></span>
+              <span>
+                <span className="block font-semibold">{it.label}</span>
+                <span className="text-xs text-mist-300">{it.hint}</span>
+              </span>
+              <ArrowRight className="ml-auto h-4 w-4 text-mist-300 transition group-hover:translate-x-1 group-hover:text-white" />
+            </Link>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

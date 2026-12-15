@@ -79,3 +79,52 @@ export function Marquee({ children, className = "" }: { children: ReactNode; cla
     </div>
   );
 }
+
+const prefersReduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/** Número que conta de 0 até ao valor quando aparece no ecrã. */
+export function CountUp({ value, duration = 1400, className = "" }: { value: number; duration?: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReduced() || typeof IntersectionObserver === "undefined") { setN(value); return; }
+    let raf = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0) / duration);
+        setN(Math.round(value * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value, duration]);
+  return <span ref={ref} className={`tabular-nums ${className}`} aria-label={String(value)}>{n}</span>;
+}
+
+const BTN_SELECTOR = ".btn, .btn-primary, .btn-whatsapp, .btn-ghost-dark, .btn-outline";
+
+/** Efeito de "onda" ao tocar em qualquer botão .btn do site. */
+export function useButtonRipple() {
+  useEffect(() => {
+    if (prefersReduced()) return;
+    const onDown = (e: PointerEvent) => {
+      const btn = (e.target as HTMLElement | null)?.closest?.(BTN_SELECTOR) as HTMLElement | null;
+      if (!btn) return;
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      btn.appendChild(dot);
+      window.setTimeout(() => dot.remove(), 650);
+    };
+    document.addEventListener("pointerdown", onDown, { passive: true });
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, []);
+}

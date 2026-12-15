@@ -10,6 +10,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .ripple { display: none; }
   }
 }
 
@@ -50,11 +52,37 @@
     -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite;
   }
   .glass { @apply border border-white/10 bg-white/[0.06] backdrop-blur-xl; }
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal { opacity: 0; transform: translateY(26px); filter: blur(4px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+  .reveal-left { transform: translateX(-36px); }
+  .reveal-right { transform: translateX(36px); }
+  .reveal-zoom { transform: scale(.94); }
+  .reveal.is-visible { opacity: 1; transform: none; filter: none; }
+
+  /* Botões: brilho ao passar o rato, seta que avança e efeito de toque */
+  .btn, .btn-primary, .btn-whatsapp, .btn-ghost-dark, .btn-outline { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-primary::after, .btn-whatsapp::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform .7s ease;
+  }
+  .btn-primary:hover::after, .btn-whatsapp:hover::after { transform: translateX(120%); }
+  .btn:hover > svg.lucide-arrow-right, .btn-primary:hover > svg.lucide-arrow-right, .btn-whatsapp:hover > svg.lucide-arrow-right, .btn-ghost-dark:hover > svg.lucide-arrow-right, .btn-outline:hover > svg.lucide-arrow-right { transform: translateX(4px); }
+  .btn > svg, .btn-primary > svg, .btn-whatsapp > svg, .btn-ghost-dark > svg, .btn-outline > svg { transition: transform .25s ease; }
+  .ripple { position: absolute; border-radius: 9999px; pointer-events: none; background: currentColor; opacity: .25; transform: scale(0); animation: ripple .6s ease-out forwards; z-index: -1; }
+
+  /* Transição suave entre páginas */
+  .page-enter { animation: page-in .45s cubic-bezier(.2,.7,.2,1) both; }
+
+  /* WhatsApp: abanão discreto a cada poucos segundos */
+  .wa-nudge { animation: wa-nudge 7s ease-in-out 3s infinite; }
+  .wa-bubble { animation: bubble-in .45s cubic-bezier(.2,1.4,.4,1) both; }
 }
 
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes border-spin { to { --angle: 360deg; } }
 @keyframes shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes wa-nudge { 0%, 88%, 100% { transform: rotate(0) scale(1); } 90% { transform: rotate(-12deg) scale(1.08); } 92% { transform: rotate(10deg) scale(1.08); } 94% { transform: rotate(-8deg) scale(1.05); } 96% { transform: rotate(5deg); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
