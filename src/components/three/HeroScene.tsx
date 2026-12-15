@@ -72,7 +72,7 @@ function Shield({ hovered, setHovered, onSelect }: SceneProps) {
   return (
     <group ref={ref} userData={{ baseY: 0 }} onPointerOver={h.onPointerOver} onPointerOut={h.onPointerOut} onClick={h.onClick}>
       <mesh geometry={geo} castShadow>
-        <meshPhysicalMaterial color="#14407a" metalness={0.55} roughness={0.3} clearcoat={1} clearcoatRoughness={0.12} />
+        <meshPhysicalMaterial color="#14407a" metalness={0.55} roughness={0.3} clearcoat={0.6} clearcoatRoughness={0.25} />
       </mesh>
       <lineLoop geometry={outline}>
         <lineBasicMaterial color={ELECTRIC_SOFT} toneMapped={false} />
@@ -244,7 +244,7 @@ function Rig({ children, input }: { children: React.ReactNode; input: MutableRef
     const tx = -inp.py * 0.12 + inp.scroll * 0.25;
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, ty, 4, dt);
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, tx, 4, dt);
-    g.position.y = THREE.MathUtils.damp(g.position.y, inp.scroll * 0.6, 4, dt);
+    g.position.y = THREE.MathUtils.damp(g.position.y, inp.scroll * 0.4, 4, dt);
   });
   return <group ref={ref}>{children}</group>;
 }
@@ -267,7 +267,9 @@ export default function HeroScene({ onSelect, onHover, onReady, compact = false 
       inp.px = (e.clientX / window.innerWidth) * 2 - 1;
       inp.py = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    const onScroll = () => { input.current.scroll = Math.min(1.5, window.scrollY / window.innerHeight); };
+    // Progresso do scroll relativo à própria cena (-0.5 a entrar, +0.5 a sair).
+    const onScroll = () => { const r = el.getBoundingClientRect(); const k = (window.innerHeight - r.top) / (window.innerHeight + r.height); input.current.scroll = Math.max(-0.5, Math.min(0.5, k - 0.5)); };
+    onScroll();
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     // Arrastar para rodar (com inércia).
@@ -299,7 +301,7 @@ export default function HeroScene({ onSelect, onHover, onReady, compact = false 
         <ambientLight intensity={0.45} />
         <hemisphereLight args={["#bfe3ff", "#06152B", 0.6]} />
         <directionalLight position={[4, 6, 5]} intensity={2.2} />
-        <directionalLight position={[-1, 1, 8]} intensity={1.1} color="#d7ecff" />
+        <directionalLight position={[-1, 1, 8]} intensity={0.55} color="#d7ecff" />
         <pointLight position={[-4, 1, 3]} intensity={30} color={ELECTRIC} distance={14} />
         <pointLight position={[3, -2, -3]} intensity={18} color="#5aa8ff" distance={12} />
         <Rig input={input}>

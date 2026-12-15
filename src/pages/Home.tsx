@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Cpu, HeartHandshake, Activity, CheckCircle2, MapPin, Phone, Headset } from "lucide-react";
 import hero from "@/assets/img/hero-technician.webp";
+import heroBanner from "@/assets/img/hero-banner.webp";
 import { REAL_PHOTOS } from "@/data/realPhotos";
 import contract from "@/assets/img/contract-team.webp";
 import { Seo } from "@/components/Seo";
@@ -69,23 +70,26 @@ export default function Home() {
           </div>
 
           <div className="relative animate-fade-up [animation-delay:200ms]">
-            <Hero3D fallback={<div className="relative">
-            <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[conic-gradient(from_180deg,rgba(22,143,229,.0),rgba(22,143,229,.35),rgba(22,143,229,.0))] opacity-70 blur-2xl" />
-            <TiltCard max={5} className="rounded-[28px]">
-            <div className="border-glow relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
-              <img src={hero} alt="Técnico da C.O CONNECT a instalar uma câmara de vigilância numa fachada comercial em Luanda" width={1400} height={1050} fetchPriority="high" className="aspect-[4/3.4] w-full object-cover sm:aspect-[4/3]" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-navy-950/60 via-transparent to-transparent" />
+            <div className="relative mx-auto max-w-[560px]">
+              <div aria-hidden="true" className="absolute inset-[8%] rounded-full bg-electric/25 blur-[90px]" />
+              <TiltCard max={4} className="rounded-[32px]">
+                <img
+                  src={heroBanner}
+                  alt="Ilustração: técnico a instalar equipamentos de segurança eletrónica, câmaras, controlo de acessos, rede e UPS"
+                  width={644} height={640} fetchPriority="high"
+                  className="relative w-full select-none [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_64%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_64%,transparent_100%)]"
+                  draggable={false}
+                />
+              </TiltCard>
+              <div className="glass absolute -left-2 -bottom-2 z-10 sm:bottom-[14%] flex animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 sm:-left-8">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-white"><ShieldCheck className="h-5 w-5" /></span>
+                <span><span className="block text-sm font-semibold">Segurança eletrónica</span><span className="text-xs text-mist-300">CCTV · Acessos · Perimetral</span></span>
+              </div>
+              <div className="glass absolute -right-2 top-[6%] z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 [animation-delay:-3s] sm:flex">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
+                <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
+              </div>
             </div>
-            </TiltCard>
-            <div className="glass absolute -left-3 bottom-6 z-10 flex animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 sm:-left-8">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-white"><ShieldCheck className="h-5 w-5" /></span>
-              <span><span className="block text-sm font-semibold">Segurança eletrónica</span><span className="text-xs text-mist-300">CCTV · Acessos · Perimetral</span></span>
-            </div>
-            <div className="glass absolute -right-2 -top-5 z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 [animation-delay:-3s] sm:flex">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
-              <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
-            </div>
-            </div>} />
           </div>
         </div>
 
@@ -105,6 +109,36 @@ export default function Home() {
       </section>
 
       <SiteNumbers services={services.length} />
+
+      {/* SOLUÇÕES EM 3D */}
+      <section className="relative overflow-hidden bg-navy-950 pb-20 pt-6 text-white sm:pb-28">
+        <div className="bg-grid absolute inset-0 opacity-60" />
+        <div className="container relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <SectionHeading dark eyebrow="Explore em 3D" title={<>Tudo o que protege o seu espaço, <span className="text-electric-400">ligado.</span></>} intro="Rode a cena e toque num equipamento para conhecer o serviço: câmaras de vigilância, controlo de acessos, segurança perimetral e redes." />
+            <Reveal delay={120}><Link to="/servicos" className="btn-ghost-dark glass mt-2">Ver todos os serviços <ArrowRight className="h-4 w-4" /></Link></Reveal>
+          </div>
+          <div className="relative min-h-[320px]">
+            <Hero3D fallback={<div className="relative">
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[conic-gradient(from_180deg,rgba(22,143,229,.0),rgba(22,143,229,.35),rgba(22,143,229,.0))] opacity-70 blur-2xl" />
+            <TiltCard max={5} className="rounded-[28px]">
+            <div className="border-glow relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
+              <img src={hero} alt="Técnico da C.O CONNECT a instalar uma câmara de vigilância numa fachada comercial em Luanda" width={1400} height={1050} fetchPriority="high" className="aspect-[4/3.4] w-full object-cover sm:aspect-[4/3]" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-navy-950/60 via-transparent to-transparent" />
+            </div>
+            </TiltCard>
+            <div className="glass absolute -left-3 bottom-6 z-10 flex animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 sm:-left-8">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-white"><ShieldCheck className="h-5 w-5" /></span>
+              <span><span className="block text-sm font-semibold">Segurança eletrónica</span><span className="text-xs text-mist-300">CCTV · Acessos · Perimetral</span></span>
+            </div>
+            <div className="glass absolute -right-2 -top-5 z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/70 px-4 py-3 [animation-delay:-3s] sm:flex">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
+              <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
+            </div>
+            </div>} />
+          </div>
+        </div>
+      </section>
 
       {/* SOBRE */}
       <section className="py-20 sm:py-28">
