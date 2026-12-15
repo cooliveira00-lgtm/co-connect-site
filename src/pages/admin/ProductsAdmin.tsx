@@ -4,6 +4,7 @@ import { supabase, publicMediaUrl } from "@/lib/supabase";
 import { Modal, PageTitle, Empty, Toggle, SaveBar, ImagePicker, uploadMedia, removeMedia, confirmDelete } from "@/components/admin/ui";
 import { AVAILABILITY_LABEL, type CategoryRow, type ProductRow } from "@/lib/types";
 import { formatKz } from "@/pages/Products";
+import { createCategory } from "./CategoriesAdmin";
 
 export default function ProductsAdmin() {
   const [rows, setRows] = useState<ProductRow[] | null>(null);
@@ -58,17 +59,26 @@ export default function ProductsAdmin() {
           </table>
         </div>
       )}
-      {edit && <ProductForm initial={edit} cats={cats} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); load(); }} />}
+      {edit && <ProductForm initial={edit} cats={cats} onCategoryAdded={(c) => setCats((l) => [...l, c])} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); load(); }} />}
     </>
   );
 }
 
-function ProductForm({ initial, cats, onClose, onSaved }: { initial: Partial<ProductRow>; cats: CategoryRow[]; onClose: () => void; onSaved: () => void }) {
+function ProductForm({ initial, cats, onCategoryAdded, onClose, onSaved }: { initial: Partial<ProductRow>; cats: CategoryRow[]; onCategoryAdded: (c: CategoryRow) => void; onClose: () => void; onSaved: () => void }) {
+  const [newCat, setNewCat] = useState<string | null>(null); const [catBusy, setCatBusy] = useState(false);
   const [v, setV] = useState({ name: initial.name ?? "", description: initial.description ?? "", category_id: initial.category_id ?? "", price: initial.price != null ? String(initial.price) : "", show_price: initial.show_price ?? false, availability: initial.availability ?? "consultar", active: initial.active ?? true, image_path: initial.image_path ?? null as string | null });
   const [busy, setBusy] = useState(false); const [up, setUp] = useState(false); const [err, setErr] = useState<string | null>(null);
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((s) => ({ ...s, [k]: e.target.value }));
 
   async function pick(f: File) { setUp(true); setErr(null); try { const p = await uploadMedia(f, "products"); setV((s) => ({ ...s, image_path: p })); } catch (e) { setErr((e as Error).message); } setUp(false); }
+  async function addCat() {
+    if (newCat === null) return;
+    setCatBusy(true); setErr(null);
+    const { row, error } = await createCategory(newCat, Math.max(0, ...cats.map((c) => c.sort_order)) + 1);
+    setCatBusy(false);
+    if (error) return setErr(error);
+    onCategoryAdded(row!); setV((s) => ({ ...s, category_id: row!.id })); setNewCat(null);
+  }
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!v.name.trim()) return setErr("Indique o nome do produto.");
@@ -88,7 +98,18 @@ function ProductForm({ initial, cats, onClose, onSaved }: { initial: Partial<Pro
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
         <label className="sm:col-span-2"><span className="label">Nome *</span><input className="input" value={v.name} onChange={set("name")} /></label>
         <label className="sm:col-span-2"><span className="label">Breve descrição</span><textarea className="input" rows={3} value={v.description} onChange={set("description")} placeholder="Apenas características confirmadas do equipamento." /></label>
-        <label><span className="label">Categoria</span><select className="input" value={v.category_id} onChange={set("category_id")}><option value="">Sem categoria</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <div>
+          <label><span className="label">Categoria</span><select className="input" value={v.category_id} onChange={set("category_id")}><option value="">Sem categoria</option>{cats.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+          {newCat === null ? (
+            <button type="button" onClick={() => setNewCat("")} className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-electric hover:underline"><Plus className="h-3.5 w-3.5" /> Nova categoria</button>
+          ) : (
+            <div className="mt-2 flex gap-2">
+              <input className="input py-2 text-sm" autoFocus value={newCat} onChange={(e) => setNewCat(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCat(); } if (e.key === "Escape") setNewCat(null); }} placeholder="Nome da nova categoria" aria-label="Nome da nova categoria" />
+              <button type="button" onClick={addCat} disabled={catBusy} className="btn-primary shrink-0 px-3 py-2 text-sm">{catBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Criar"}</button>
+              <button type="button" onClick={() => setNewCat(null)} className="shrink-0 rounded-lg px-2 text-sm text-navy-900/60 hover:bg-mist">Cancelar</button>
+            </div>
+          )}
+        </div>
         <label><span className="label">Disponibilidade</span><select className="input" value={v.availability} onChange={set("availability")}>{Object.entries(AVAILABILITY_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
         <label><span className="label">Preço (Kz)</span><input className="input" inputMode="decimal" value={v.price} onChange={set("price")} placeholder="Deixe vazio se não aplicável" /></label>
         <div className="flex flex-col justify-end gap-3 pb-1">
