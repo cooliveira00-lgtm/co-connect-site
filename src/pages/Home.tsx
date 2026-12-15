@@ -73,19 +73,21 @@ export default function Home() {
             <div className="relative mx-auto max-w-[560px]">
               <div aria-hidden="true" className="absolute inset-[8%] rounded-full bg-electric/25 blur-[90px]" />
               <TiltCard max={4} className="rounded-[32px]">
-                <img
-                  src={heroBanner}
-                  alt="Ilustração: técnico a instalar equipamentos de segurança eletrónica, câmaras, controlo de acessos, rede e UPS"
-                  width={644} height={640} fetchPriority="high"
-                  className="relative w-full select-none [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_64%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_64%,transparent_100%)]"
-                  draggable={false}
-                />
+                <div className="border-glow relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
+                  <img
+                    src={heroBanner}
+                    alt="Ilustração: técnico a instalar equipamentos de segurança eletrónica, controlo de acessos, rede e UPS"
+                    width={600} height={486} fetchPriority="high" draggable={false}
+                    className="aspect-[600/486] w-full select-none object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-navy-950/45 via-transparent to-transparent" />
+                </div>
               </TiltCard>
-              <div className="glass absolute -left-2 -bottom-2 z-10 sm:bottom-[14%] flex animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 sm:-left-8">
+              <div className="glass absolute -left-2 -bottom-8 z-10 sm:-left-8 sm:bottom-[10%] flex animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 sm:-left-8">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric text-white"><ShieldCheck className="h-5 w-5" /></span>
                 <span><span className="block text-sm font-semibold">Segurança eletrónica</span><span className="text-xs text-mist-300">CCTV · Acessos · Perimetral</span></span>
               </div>
-              <div className="glass absolute -right-2 top-[6%] z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 [animation-delay:-3s] sm:flex">
+              <div className="glass absolute -left-8 top-[8%] z-10 hidden animate-float items-center gap-3 rounded-2xl bg-navy-950/75 px-4 py-3 [animation-delay:-3s] sm:flex">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
                 <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
               </div>
