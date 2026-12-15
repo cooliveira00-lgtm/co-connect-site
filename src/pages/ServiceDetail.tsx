@@ -23,7 +23,7 @@ export default function ServiceDetail() {
         <div className="bg-grid absolute inset-0" />
         <div className="container relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
           <div>
-            <Link to="/servicos" className="inline-flex items-center gap-2 text-sm text-mist-300 hover:text-white"><ArrowLeft className="h-4 w-4" /> Todos os serviços</Link>
+            <Link to="/servicos" className="mb-5 flex w-fit items-center gap-2 text-sm text-mist-300 hover:text-white"><ArrowLeft className="h-4 w-4" /> Todos os serviços</Link>
             <p className="eyebrow mt-8">Serviço {service.number}</p>
             <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.05] sm:text-5xl">{service.title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist-300">{service.description}</p>

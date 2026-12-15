@@ -8,6 +8,7 @@ export const WHATSAPP_MESSAGES: Record<string, string> = {
   "informatica-e-redes": "Olá, C.O CONNECT! Gostaria de obter informações sobre serviços de informática e redes.",
   "solucoes-em-ups": "Olá, C.O CONNECT! Gostaria de obter informações sobre soluções em UPS.",
   "criacao-de-websites": "Olá, C.O CONNECT! Gostaria de solicitar uma proposta para desenvolvimento de um website profissional.",
+  "gestao-de-trafego": "Olá, C.O CONNECT! Gostaria de obter informações sobre gestão de tráfego e anúncios pagos para a minha empresa.",
   "consultoria-e-suporte-tecnico": "Olá, C.O CONNECT! Gostaria de obter informações sobre consultoria e suporte técnico.",
   assistencia: "Olá, C.O CONNECT! Tenho interesse num contrato de assistência técnica para a minha empresa.",
 };

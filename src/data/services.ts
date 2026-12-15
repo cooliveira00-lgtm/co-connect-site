@@ -5,9 +5,10 @@ import network from "@/assets/img/service-network.webp";
 import ups from "@/assets/img/service-ups.webp";
 import websites from "@/assets/img/service-websites.webp";
 import consulting from "@/assets/img/service-consulting.webp";
+import traffic from "@/assets/img/service-traffic.webp";
 import type { ServiceRow } from "@/lib/types";
 
-export type IconKey = "cctv" | "access" | "perimeter" | "network" | "ups" | "web" | "support";
+export type IconKey = "cctv" | "access" | "perimeter" | "network" | "ups" | "web" | "traffic" | "support";
 
 export type Service = Omit<ServiceRow, "id" | "image_path" | "active"> & { image: string; icon: IconKey };
 
@@ -67,6 +68,14 @@ export const SERVICES: Service[] = [
     description: "Acompanhamento especializado para empresas que precisam de melhorar a sua infraestrutura tecnológica.",
     solutions: ["Consultoria informática", "Diagnóstico técnico", "Planeamento de infraestrutura", "Assistência remota", "Manutenção preventiva e corretiva", "Acompanhamento tecnológico"],
     image: consulting, image_alt: "Profissionais de informática a analisar a infraestrutura de uma empresa",
+  },
+  {
+    slug: "gestao-de-trafego", number: "08", icon: "traffic", sort_order: 8,
+    title: "Gestão de tráfego",
+    short: "Anúncios pagos nas redes sociais e na internet para chegar a mais clientes.",
+    description: "Planeamento e gestão de campanhas de anúncios pagos para dar mais visibilidade à sua empresa e levar clientes até ao seu WhatsApp, website ou loja.",
+    solutions: ["Campanhas no Facebook e Instagram", "Anúncios no TikTok e no Google", "Definição do público-alvo", "Criação e otimização de anúncios", "Ligação dos anúncios ao WhatsApp", "Acompanhamento e relatório das campanhas"],
+    image: traffic, image_alt: "Gráfico de crescimento a ilustrar a gestão de campanhas de anúncios",
   },
 ];
 
