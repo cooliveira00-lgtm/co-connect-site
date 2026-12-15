@@ -11,6 +11,7 @@ import { TRUST_ITEMS, WhyUs } from "@/components/blocks";
 import { ServiceExplorer } from "@/components/ServiceExplorer";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { NetworkCanvas } from "@/components/fx/NetworkCanvas";
+import { Hero3D } from "@/components/three/Hero3D";
 import { CountUp, Marquee, TiltCard, spotlightMove } from "@/components/fx/effects";
 import { useCategories, usePublicProducts } from "@/lib/usePublicData";
 import { QuoteForm } from "@/components/forms/QuoteForm";
@@ -68,6 +69,7 @@ export default function Home() {
           </div>
 
           <div className="relative animate-fade-up [animation-delay:200ms]">
+            <Hero3D fallback={<div className="relative">
             <div aria-hidden="true" className="absolute -inset-6 rounded-[40px] bg-[conic-gradient(from_180deg,rgba(22,143,229,.0),rgba(22,143,229,.35),rgba(22,143,229,.0))] opacity-70 blur-2xl" />
             <TiltCard max={5} className="rounded-[28px]">
             <div className="border-glow relative overflow-hidden rounded-[28px] border border-white/10 shadow-[0_40px_80px_-30px_rgba(8,120,209,.55)]">
@@ -83,6 +85,7 @@ export default function Home() {
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1FAF54] text-white"><Headset className="h-5 w-5" /></span>
               <span><span className="block text-sm font-semibold">Suporte técnico</span><span className="text-xs text-mist-300">Contratos de assistência</span></span>
             </div>
+            </div>} />
           </div>
         </div>
 
@@ -161,7 +164,7 @@ export default function Home() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {REAL_PHOTOS.slice(0, 4).map((p, i) => (
-              <Reveal key={p.caption} delay={i * 90} variant="zoom">
+              <Reveal key={p.caption} delay={i * 90} variant="3d">
                 <figure className="group relative overflow-hidden rounded-2xl bg-navy-900">
                   <img src={p.src} alt={p.caption} loading="lazy" width={p.w} height={p.h} className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4 pt-10 text-xs font-medium text-white sm:text-sm">{p.caption}</figcaption>
@@ -245,7 +248,7 @@ function SiteNumbers({ services }: { services: number }) {
     <section aria-label="A C.O CONNECT em números" className="relative z-10 -mt-px bg-navy-950 pb-14 pt-2 text-white">
       <div className={`container grid gap-4 ${items.length === 3 ? "sm:grid-cols-3" : items.length === 2 ? "sm:grid-cols-2" : ""}`}>
         {items.map((it, i) => (
-          <Reveal key={it.label} delay={i * 120} variant="zoom">
+          <Reveal key={it.label} delay={i * 120} variant="3d">
             <Link to={it.to} className="group glass flex items-center gap-4 rounded-2xl px-5 py-4 transition duration-300 hover:-translate-y-1 hover:border-electric-500/50 hover:bg-white/10">
               <span className="min-w-[2.4ch] text-center font-display text-4xl font-extrabold text-electric-400 sm:text-5xl"><CountUp value={it.value} /></span>
               <span>

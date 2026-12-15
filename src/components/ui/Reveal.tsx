@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
 /** Animação suave de entrada ao fazer scroll (respeita "reduzir movimento"). */
-export type RevealVariant = "up" | "left" | "right" | "zoom";
+export type RevealVariant = "up" | "left" | "right" | "zoom" | "3d";
 
 export function Reveal({ children, as: Tag = "div", delay = 0, className = "", variant = "up" }: { children: ReactNode; as?: ElementType; delay?: number; className?: string; variant?: RevealVariant }) {
   const ref = useRef<HTMLElement>(null);

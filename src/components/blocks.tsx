@@ -17,7 +17,7 @@ export const TRUST_ITEMS = [
 export function ServiceCard({ service, index = 0 }: { service: Service; index?: number }) {
   const Icon = SERVICE_ICONS[service.icon];
   return (
-    <Reveal delay={(index % 3) * 80} className="h-full">
+    <Reveal delay={(index % 3) * 80} variant="3d" className="h-full">
       <TiltCard className="rounded-2xl">
       <article className="card group flex h-full flex-col overflow-hidden transition duration-300 hover:shadow-[0_24px_48px_-20px_rgba(6,21,43,.35)]">
         <Link to={`/servicos/${service.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-navy-900" tabIndex={-1} aria-hidden="true">
@@ -63,7 +63,7 @@ export function WhyUs() {
         <SectionHeading eyebrow="Porquê escolher a C.O CONNECT?" title={<>Mais do que serviços. <span className="text-electric">Somos o seu parceiro tecnológico.</span></>} />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w, i) => (
-            <Reveal key={w.title} delay={(i % 4) * 70} className={i === 6 ? "sm:col-span-2 lg:col-span-1" : ""}>
+            <Reveal key={w.title} delay={(i % 4) * 70} variant="3d" className={i === 6 ? "sm:col-span-2 lg:col-span-1" : ""}>
               <TiltCard className="rounded-2xl"><div className="card group h-full p-6 transition hover:border-electric/30">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy-950 text-electric-400 transition group-hover:bg-electric group-hover:text-white"><w.icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 font-display text-lg font-bold">{w.title}</h3>

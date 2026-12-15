@@ -56,6 +56,7 @@
   .reveal-left { transform: translateX(-36px); }
   .reveal-right { transform: translateX(36px); }
   .reveal-zoom { transform: scale(.94); }
+  .reveal-3d { transform: perspective(1100px) rotateX(18deg) translateY(48px) scale(.96); transform-origin: 50% 100%; }
   .reveal.is-visible { opacity: 1; transform: none; filter: none; }
 
   /* Botões: brilho ao passar o rato, seta que avança e efeito de toque */
